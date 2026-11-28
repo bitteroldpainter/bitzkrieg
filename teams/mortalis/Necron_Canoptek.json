@@ -3,7 +3,7 @@
   "version": 1,
   "savedAt": "2026-04-26T20:22:20.651Z",
   "warbandName": "Necron Canoptek Circle",
-  "limit": 400,
+  "limit": 425,
   "fighters": [
     {
       "sourceFileName": "mortalis_Cryptek.json",

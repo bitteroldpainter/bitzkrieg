@@ -3,7 +3,7 @@
   "version": 1,
   "savedAt": "2026-04-25T23:11:23.580Z",
   "warbandName": "Eldar Aspect Team",
-  "limit": 400,
+  "limit": 425,
   "fighters": [
     {
       "sourceFileName": "mortalis_fighter.json",

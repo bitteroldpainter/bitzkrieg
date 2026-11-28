@@ -3,7 +3,7 @@
   "version": 1,
   "savedAt": "2026-07-09T21:25:49.533Z",
   "warbandName": "Da Ork Piratez!",
-  "limit": 400,
+  "limit": 425,
   "fighters": [
     {
       "sourceFileName": "mortalis_Weirdboy.json",

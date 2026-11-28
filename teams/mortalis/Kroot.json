@@ -3,7 +3,7 @@
   "version": 1,
   "savedAt": "2026-04-16T22:06:42.883Z",
   "warbandName": "Kroot",
-  "limit": 400,
+  "limit": 425,
   "fighters": [
     {
       "sourceFileName": "mortalis_Kroot_Leader.json",

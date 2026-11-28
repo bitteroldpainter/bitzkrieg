@@ -3,7 +3,7 @@
   "version": 1,
   "savedAt": "2026-04-26T20:10:50.767Z",
   "warbandName": "Sisters of Battle",
-  "limit": 400,
+  "limit": 425,
   "fighters": [
     {
       "sourceFileName": "mortalis_Sister_Superior.json",

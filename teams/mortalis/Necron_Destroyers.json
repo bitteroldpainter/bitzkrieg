@@ -3,7 +3,7 @@
   "version": 1,
   "savedAt": "2026-04-25T23:01:15.150Z",
   "warbandName": "Necron Destroyers",
-  "limit": 400,
+  "limit": 425,
   "fighters": [
     {
       "sourceFileName": "mortalis_Lokhust_Destroyer.json",
