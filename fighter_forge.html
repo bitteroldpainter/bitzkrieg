@@ -1068,8 +1068,8 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
 
        <button class="tab-pill-colour" id="btn-save-warband" type="button" style="display:none;" data-tpl="Save to {team} Roster">Save to Team Roster</button>
        <button class="tab-pill" id="btn-back-warband" type="button" style="display:none;">Back without Saving</button>
+       <button class="tab-pill-colour" id="btn-portrait" type="button" title="Add / crop the fighter's portrait">Portrait</button>
        <button class="tab-pill-colour" id="btn-generate-card-top" type="button">Generate/Print Card</button>
-       <button class="tab-pill-colour" id="btn-portrait" type="button" title="Crop / set portrait" style="display:none;">Portrait</button>
  
      </div>
 </header>
@@ -1503,7 +1503,7 @@ html += "</div>";
 
       // Exposed to onclick handlers
 
-      // Open the existing Portrait cropper (button is in header but hidden)
+      // Open the Portrait cropper (same as the Portrait button in the header)
       window.openPortraitFromSummary = function () {
         var b = document.getElementById("btn-portrait");
         if (b) b.click();
