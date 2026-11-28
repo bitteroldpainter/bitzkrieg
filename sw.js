@@ -3,7 +3,7 @@
    and keeps a copy. Offline (or very slow signal): uses the last saved copy.
    You never need to edit this file when updating the apps. Bump VERSION only if you
    add/rename files in the PRECACHE list below. */
-var VERSION = "b28-v1";
+var VERSION = "b28-v2";
 var CACHE = "b28-app-" + VERSION;
 var FONT_CACHE = "b28-fonts";
 
