@@ -1192,8 +1192,9 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
         // The standard limit went from 400 to 425 pts (Nov 2026): move rosters still on the old default, once
         let lim = obj.limit;
         try {
-          if (lim === 400 && !localStorage.getItem("b28_limit_425_migrated")) lim = 425;
-          localStorage.setItem("b28_limit_425_migrated", "1");
+          const migKey = "b28_limit_425_migrated_" + B28.gameKey; // one flag per game
+          if (lim === 400 && !localStorage.getItem(migKey)) lim = 425;
+          localStorage.setItem(migKey, "1");
         } catch (e) {}
         limitInput.value = String(Math.max(0, lim));
       }
