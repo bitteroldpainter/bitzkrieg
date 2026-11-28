@@ -1039,6 +1039,18 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
   <style>/* Header buttons centred under the game switch (no "Fighter Forge" title), like the Team/Warband Builder */
     html .app .top-bar{justify-content:center!important;align-items:center!important}
     html .app .top-actions{justify-content:center!important;flex:1 1 auto}
+    /* Stat boxes and section tabs centred in both games */
+    html .app .stats-row{justify-content:center}
+    html .app .tabs-row{justify-content:center}
+    @media (max-width:640px){
+      /* Mortalis stat boxes as slim as W&R's, so phones show 4 + 3 */
+      html.game-mortalis .app .stat-pill{min-width:65px;padding:.35rem .4rem}
+    }
+    @media (max-width:650px){
+      /* W&R tabs wrap onto several lines like Mortalis instead of scrolling sideways */
+      html.game-wr .app .tabs-row{flex-wrap:wrap!important;overflow-x:visible!important;gap:.4rem!important}
+      html.game-wr .app .tabs-row > .tab-pill{flex:0 0 auto!important;font-size:11px!important;padding:7px 10px!important}
+    }
   </style>
   <!-- Home-screen app (icon, full screen, offline) -->
   <link rel="manifest" href="manifest.webmanifest" />
