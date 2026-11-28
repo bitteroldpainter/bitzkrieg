@@ -1335,6 +1335,7 @@ function promptRename(item, fallbackLabel){
 
       // SUMMARY
       function updateSummary () {
+        try { if (window.__b28UpdatePortraitButton) window.__b28UpdatePortraitButton(); } catch (e) {}
         var container = document.getElementById("section-summary");
         if (!container) return;
 
@@ -3744,6 +3745,8 @@ var upgToggles = container.getElementsByClassName("upgrade-toggle");
 
         // expose a tiny helper if needed later
         window.__drfb_openPortraitCropper = openPortrait;
+        // lets the Summary refresh the "Portrait ✓" label whenever a fighter is loaded or changed
+        window.__b28UpdatePortraitButton = updatePortraitButton;
 
         // wire at DOMContentLoaded (builder uses DOMContentLoaded already, but this is safe)
         document.addEventListener("DOMContentLoaded", function(){
@@ -4099,6 +4102,7 @@ function mRerenderAllPanels(){
   try { initSimplePanel("section-equipment","Equipment",         EQUIPMENT,         "equipment", false, null); } catch(e){}
   try { refreshTotal(); } catch(e){}
   try { updateSummary(); } catch(e){}
+  try { if (window.__b28UpdatePortraitButton) window.__b28UpdatePortraitButton(); } catch(e){}
   try { initTabs(); } catch(e){}
 }
 
