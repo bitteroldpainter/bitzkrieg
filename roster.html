@@ -1616,8 +1616,8 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
       saveWarbandName(obj.warbandName);
     }
 
-    // Restore limit if present (optional)
-    if (typeof obj.limit === "number") limitInput.value = String(Math.max(0, obj.limit));
+    // Restore limit if present (optional). Files saved on the old 400 pts default open at the new 425 standard.
+    if (typeof obj.limit === "number") limitInput.value = String(Math.max(0, obj.limit === 400 ? 425 : obj.limit));
 
     const loaded = [];
     for (const item of obj.fighters) {
