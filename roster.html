@@ -974,6 +974,24 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
     f.points.rangedWeapons = sumR;
   }
 
+  // Most expensive weapon of any kind (CC or ranged)
+  function maxAnyWeaponCost (f) {
+    let m = 0;
+    for (const w of [].concat(f.ccWeapons || [], f.rangedWeapons || [])) {
+      const p = (w && typeof w.points === "number") ? w.points : 0;
+      if (p > m) m = p;
+    }
+    return m;
+  }
+  // Does the Fighter carry a weapon with Burst (x")?
+  function hasBurstWeapon (f) {
+    for (const w of [].concat(f.ccWeapons || [], f.rangedWeapons || [])) {
+      const txt = [w && w.profile, w && w.baseProfile].concat(((w && w.cardProfiles) || []).map(c => c.profile)).join(" ");
+      if (/\bBurst \(/.test(txt)) return true;
+    }
+    return false;
+  }
+
   function recalcAbilityPointsFor(f) {
     let sumA = 0, sumL = 0, sumS = 0, sumE = 0;
 
@@ -998,6 +1016,12 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
           } else if (ab.dynamicType === "maxPistol") {
             p = maxPistolWeaponCost(f);
             ab.points = p;
+      } else if (ab.dynamicType === "percentMaxWeapon") {
+        p = Math.max(ab.dynamicMin || 0, Math.ceil(maxAnyWeaponCost(f) * (ab.dynamicFactor || 0)));
+        ab.points = p;
+      } else if (ab.dynamicType === "burstWeapon") {
+        p = hasBurstWeapon(f) ? (ab.dynamicFactor || 0) : (ab.dynamicMin || 0);
+        ab.points = p;
       } else if (ab.dynamicType === "percentTotal") {
         p = (typeof ab.points === "number") ? ab.points : 0;
       } else {
@@ -1017,6 +1041,9 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
       if (eq.dynamicType === "percentStats") {
         const factorEq = eq.dynamicFactor || 0;
         ep = Math.ceil(baseline * factorEq);
+        eq.points = ep;
+      } else if (eq.dynamicType === "percentHp") {
+        ep = Math.ceil((f?.stats?.hp || 0) * (eq.dynamicFactor || 0));
         eq.points = ep;
       } else {
         ep = eq.points || 0;

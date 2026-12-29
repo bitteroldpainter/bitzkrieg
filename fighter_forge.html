@@ -2417,6 +2417,26 @@
           }
           return m;
         }
+        // Most expensive weapon of any kind (CC or ranged)
+        function maxAnyWeaponCost(f) {
+          var m = 0,
+            all = [].concat((f && f.ccWeapons) || [], (f && f.rangedWeapons) || []);
+          for (var i = 0; i < all.length; i++) {
+            var p = all[i] && typeof all[i].points === "number" ? all[i].points : 0;
+            if (p > m) m = p;
+          }
+          return m;
+        }
+        // Does the Fighter carry a weapon with Burst (x")?
+        function hasBurstWeapon(f) {
+          var all = [].concat((f && f.ccWeapons) || [], (f && f.rangedWeapons) || []);
+          for (var i = 0; i < all.length; i++) {
+            var w = all[i] || {};
+            var txt = [w.profile, w.baseProfile].concat((w.cardProfiles || []).map(function (c) { return c.profile; })).join(" ");
+            if (/\bBurst \(/.test(txt)) return true;
+          }
+          return false;
+        }
         function applyPercentTotalAbilities(f) {
           // Total cost excluding the percentTotal abilities themselves.
           var p = f.points || {},
@@ -2935,6 +2955,14 @@
             } else if (ab.dynamicType === "maxPistol") {
               p = maxPistolWeaponCost(fighter);
               ab.points = p;
+            } else if (ab.dynamicType === "percentMaxWeapon") {
+              // e.g. Final Defiance: 25% of the priciest weapon, with a minimum
+              p = Math.max(ab.dynamicMin || 0, Math.ceil(maxAnyWeaponCost(fighter) * (ab.dynamicFactor || 0)));
+              ab.points = p;
+            } else if (ab.dynamicType === "burstWeapon") {
+              // e.g. Alchemist: base cost (dynamicMin), or dynamicFactor if the Fighter has a Burst weapon
+              p = hasBurstWeapon(fighter) ? ab.dynamicFactor || 0 : ab.dynamicMin || 0;
+              ab.points = p;
             } else if (ab.dynamicType === "percentTotal") {
               p = typeof ab.points === "number" ? ab.points : 0; // finalised below
             } else {
@@ -2964,6 +2992,9 @@
             if (eq.dynamicType === "percentStats") {
               var factorEq = eq.dynamicFactor || 0;
               ep = Math.ceil(baseline * factorEq);
+              eq.points = ep;
+            } else if (eq.dynamicType === "percentHp") {
+              ep = Math.ceil((fighter.stats.hp || 0) * (eq.dynamicFactor || 0));
               eq.points = ep;
             } else {
               ep = eq.points || 0;

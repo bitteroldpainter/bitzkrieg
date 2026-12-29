@@ -1075,7 +1075,7 @@
       name: "Expert Gunfighter",
       category: "Offensive",
       points: 4,
-      effect: "This Fighter can make Shooting attacks with Pistols even while within 1\" of enemy Fighters."
+      effect: "This Fighter may make Shooting attacks with Pistols while Locked in Combat."
     },
     {
       id: "horrifyingDismemberment",
@@ -1166,15 +1166,15 @@
       id: "vengeance",
       name: "Vengeance",
       category: "Offensive",
-      points: 2,
-      effect: "When an enemy slays one of your Fighters, that enemy gains a Vengeance token. Fighters with Vengeance may turn one normal hit into a Crit when attacking an enemy with a Vengeance token. Remove the token when the enemy is slain; Vengeance tokens stack."
+      points: 3,
+      effect: "When an enemy Fighter slays one of your Fighters, that enemy gains a Vengeance token. Fighters with this ability gain Boost (x) when attacking an enemy Fighter with Vengeance tokens, where x is the number of Vengeance tokens on the target."
     },
     {
       id: "powerFromPain",
       name: "Power from Pain",
       category: "Utility",
-      points: 4,
-      effect: "This Fighter gains a PfP token each time it injures or slays an enemy in Close Combat. During its activation it may spend PfP to: gain 1 AP (this turn), regain D3+1 HP, or gain Reroll (2) on all weapons (this turn)."
+      points: 6,
+      effect: "This Fighter gains a PfP token each time it injures or slays an enemy in Close Combat. Once per activation it may spend a PfP token to either: gain 1 AP (this turn), regain D3+1 HP, or gain Reroll (2) on all weapons (this turn)."
     },
     {
       id: "ruthless",
@@ -1203,22 +1203,22 @@
       id: "unfetteredRage",
       name: "Unfettered Rage",
       category: "Offensive",
-      points: 4,
-      effect: "If this Fighter does not score any Critical Hits in Close Combat, you may change one normal hit to a Critical Hit."
+      points: 2,
+      effect: "If this Fighter does not roll any 11s or 12s in a Close Combat action, you may change one Normal Hit to a Critical Hit."
     },
     {
       id: "noxiousPresence",
       name: "Noxious Presence",
       category: "Utility",
       points: 4,
-      effect: "Enemy Fighters within 3\" reduce their DEF by 1. This stacks with other Noxious Presence auras."
+      effect: "All attacks against Enemy Fighters within 3\" of this Fighter gain Piercing (-1). This stacks with other Noxious Presence auras."
     },
     {
       id: "scarred",
       name: "Scarred",
       category: "Offensive",
-      points: 3,
-      effect: "Once per turn in Close Combat, this Fighter may lose 1 HP to reroll one attack die. If the reroll hits, add +1 Damage; if it misses, the Fighter loses 1 additional HP."
+      points: 2,
+      effect: "Once per turn in Close Combat, this Fighter may lose 1 HP to reroll one attack die. If the reroll hits, add +1 Damage."
     },
     {
       id: "bornInDarkness",
@@ -1229,10 +1229,14 @@
     },
     {
       id: "alchemist",
-      name: "Alchemist",
+      name: "Alchemist (+)",
       category: "Offensive",
-      points: 3,
-      effect: "Damage from Poison/Fire tokens applied by this Fighter’s weapons instead deals D3+1 damage."
+      points: "3 pts (6 with a Burst weapon)",
+      effect: "Damage from Poison/Fire tokens applied by this Fighter’s weapons instead deals D3+1 damage. Costs 6 pts if this Fighter has a weapon with Burst.",
+      dynamicType: "burstWeapon",
+      dynamicMin: 3,
+      dynamicFactor: 6,
+      oldNames: ["Alchemist"]
     },
     {
       id: "trenchWarrior",
@@ -1261,16 +1265,20 @@
       name: "Head-taker",
       category: "Offensive",
       points: 3,
-      effect: "Whenever this Fighter kills an enemy in Melee, increase Crit Damage for all its Melee weapons by +2 for the rest of the battle."
+      effect: "Whenever this Fighter kills an enemy in Melee, increase Crit Damage for all its Melee weapons by +2, to a maximum of 9 Crit Damage, for the rest of the battle."
     },
     {
       id: "endlessHorde",
       name: "Endless Horde",
       category: "Mobility",
-      points: "= HP Stat",
-      dynamicType: "hpStat",
-      dynamicFactor: 1,
-      effect: "Cost equals this Fighter’s current HP stat. When this Fighter is Slain, at the start of the next turn it returns in your Rearguard Deployment Zone. Only for Fighters with 2 AP or less and 10 HP or less. Cannot be combined with Reanimation."
+      points: "30% of total cost (min 4)",
+      dynamicType: "percentTotal",
+      dynamicFactor: 0.3,
+      effect: "If this Fighter would be Slain, instead put it aside and, at the start of the next turn, set it up in your Rearguard Deployment Zone as if it was the start of the battle. It does not count as Slain: no rules in your Team that require the Fighter to be Slain take effect, and your opponent does not score Kill VP for it, though your opponent’s other rules may take effect at their discretion. Only for Fighters with 2 AP or less and 10 HP or less. Cannot be combined with Reanimation.",
+      dynamicMin: 4,
+      wr: {
+        effect: "If this Fighter would be Slain, instead put it aside and, at the start of the next turn, set it up in your Rearguard Deployment Zone as if it was the start of the battle. It does not count as Slain: no rules in your Warband that require the Fighter to be Slain take effect, and your opponent does not score Kill VP for it, though your opponent’s other rules may take effect at their discretion. Only for Fighters with 2 AP or less and 10 HP or less. Cannot be combined with Reanimation."
+      }
     },
     {
       id: "volatileExpiration",
@@ -1284,7 +1292,10 @@
       name: "Expendable",
       category: "Utility",
       points: 3,
-      effect: "When this Fighter dies, roll a D12; on 6+ you gain 1 FP."
+      effect: "When this Fighter is Slain, you gain 1 FP. No more than 1/3 of your Team can be Expendable.",
+      wr: {
+        effect: "When this Fighter is Slain, you gain 1 FP. No more than 1/3 of your Warband can be Expendable."
+      }
     },
     {
       id: "agent",
@@ -1298,9 +1309,9 @@
       name: "Sacrificial Follower",
       category: "Utility",
       points: 4,
-      effect: "When within 6\" of a Friendly Psyker, add 1 Warp Dice to your Warp Dice Pool each turn. If within 3\", the Fighter may also suffer any effects of Perils of the Warp, instead of the Psyker. Choose who suffers before rolling.",
+      effect: "For each Sacrificial Follower within 6\" of a Friendly Psyker, add 1 Warp Dice to your Warp Dice Pool each turn. If within 3\" of the Psyker, a Sacrificial Follower may suffer any effects of Perils of the Warp instead of the Psyker. Choose who suffers before rolling.",
       wr: {
-        effect: "While within 6\" of a Friendly Warlock, that Warlock may roll 1 extra Aether Dice when Conjuring or Denying. If within 3\", this Fighter may suffer any Magic Backlash instead of the Warlock. Choose who suffers before rolling."
+        effect: "For each Sacrificial Follower within 6\" of a Friendly Warlock, that Warlock may roll 1 extra Aether Dice when Conjuring or Denying. If within 3\" of the Warlock, a Sacrificial Follower may suffer any Magic Backlash instead of the Warlock. Choose who suffers before rolling."
       }
     },
     {
@@ -1345,8 +1356,11 @@
       id: "finalDefiance",
       name: "Final Defiance",
       category: "Utility",
-      points: 4,
-      effect: "When this Fighter is slain, it may immediately perform one last action before removing it from play. "
+      points: "25% of priciest weapon (min 2)",
+      effect: "When this Fighter is slain, it may immediately perform one last action before removing it from play.",
+      dynamicType: "percentMaxWeapon",
+      dynamicFactor: 0.25,
+      dynamicMin: 2
     },
     {
       id: "instinctive",
@@ -1363,7 +1377,7 @@
       name: "Coordinated",
       category: "Utility",
       points: 3,
-      effect: "When activating a Fighter with Coordinated, you may choose and activate 1 other Fighter with Coordinated immediately after. This ability can only be taken on Fighters with 2 AP or less, 10 HP or less and max. 3/4 damage Weapons."
+      effect: "When activating a Fighter with Coordinated, you may choose and activate 1 other Fighter with Coordinated immediately after. After activating the two Fighters, it is the other player’s turn to activate. This ability can only be taken on Fighters with 2 AP or less, 10 HP or less and max. 3/4 damage Weapons."
     },
     {
       id: "strikefromtheShadows",
@@ -1371,19 +1385,6 @@
       category: "Offensive",
       points: 3,
       effect: "The Fighter may perform the Fight Action even while Hidden, and may Hide in an Activation it has performed the Fight Action."
-    },
-    {
-      id: "superhumanWarrior",
-      name: "Superhuman Warrior",
-      category: "Utility",
-      points: 10,
-      effect: "This Fighter may perform 2 Shooting actions or 2 Close Combat actions in its activation. If using a Special/Heavy weapon, the second Shoot costs 2 AP. When Counteracting, it may perform 2 different actions.",
-      wr: {
-        points: "10 + 6 per AP above 2",
-        dynamicType: "apScaled",
-        dynamicFactor: 10,
-        effect: "This Fighter's second Shoot or Fight action in an activation costs 1 AP instead of 2, and the second Shoot may use any ranged weapon, including Special/Heavy weapons. When Counteracting, it may perform 2 different actions."
-      }
     }
   ];
 
@@ -1393,21 +1394,21 @@
       name: "Inspiring Presence",
       category: "Utility",
       points: 0,
-      effect: "1 AP: Friendly Fighters within 3\" of your Leader gain 1 AP until end of turn."
+      effect: "1 AP, once per turn: Up to 3 Ready friendly Fighters within 3\" of your Leader gain 1 AP until the end of the turn."
     },
     {
       id: "masterTactician",
       name: "Master Tactician",
       category: "Utility",
       points: 0,
-      effect: "1 AP: You immediately gain 1 FP."
+      effect: "0 AP, once per game: You immediately gain 2 FP."
     },
     {
       id: "guidance",
       name: "Guidance",
       category: "Utility",
       points: 0,
-      effect: "1 AP: Choose a friendly Fighter within Line of Sight. That Fighter gains 1 AP until end of turn."
+      effect: "0 AP, once per turn: Choose a friendly Fighter within Line of Sight. That Fighter gains 1 AP until the end of the turn."
     },
     {
       id: "grizzledVeteran",
@@ -1424,17 +1425,14 @@
       name: "Heroic Leader",
       category: "Utility",
       points: 0,
-      effect: "May use a Feat for free once per turn, but only during this Fighter’s activation."
+      effect: "You may use a Feat for free once per turn, but the Feat is only active during this Fighter’s activation."
     },
     {
       id: "giveOrders",
       name: "Give Orders",
       category: "Offensive",
       points: 0,
-      effect: "1 AP: All friendly Fighters within 6\" gain ONE of the following (chosen once for all) until end of turn: Boost (1) on all attacks, +1\" Charge range, or Hide action for 0 AP.",
-      wr: {
-        effect: "1 AP: All friendly Fighters within 6\" gain ONE of the following (chosen once for all) until end of turn: Boost (1) on their attacks, +1\" Charge range, or Hide action for 0 AP."
-      }
+      effect: "1 AP: Choose up to 6 Ready friendly Fighters within 6\". Fighters with 3 AP count as two selections each. Those Fighters gain one of the following effects, chosen once for all, until the end of the turn: Reroll (1) on their attacks, +1\" Move when Charging, or Hide action for 0 AP."
     },
     {
       id: "noEscape",
@@ -1448,7 +1446,7 @@
       name: "Get Him!",
       category: "Offensive",
       points: 0,
-      effect: "1 AP: Select an enemy Fighter within Line of Sight. All shooting attacks against that Fighter gain Reroll (1) until end of turn."
+      effect: "1 AP: Select a visible enemy Fighter. All Ranged Attacks against that Fighter gain Reroll (2) until the end of the turn."
     },
     {
       id: "perfectDuellist",
@@ -1476,14 +1474,14 @@
       name: "Infernal",
       category: "Offensive",
       points: 0,
-      effect: "This Fighter’s weapons gain Poison/Fire. When attacking enemy Fighters that have a Poison/Fire token, the weapon’s Damage values are improved by +1/+1."
+      effect: "This Fighter’s weapons gain Poison/Fire (1). This stacks with any existing Poison/Fire rules."
     },
     {
       id: "uncontrolledEruption",
       name: "Uncontrolled Eruption",
       category: "Defensive",
       points: 0,
-      effect: "2 AP: Inflict D3+2 Mortal Wounds to each other Fighter that is within 2\" and visible to this Fighter."
+      effect: "1 AP: Inflict D3+2 Mortal Wounds to each other Fighter that is within 2\" and visible to this Fighter. Inflict D3 Mortal Wounds to this Fighter as well."
     },
     {
       id: "whispersWarp",
@@ -1507,7 +1505,7 @@
       name: "Merciless Onslaught",
       category: "Offensive",
       points: 0,
-      effect: "1 AP: Activate before rolling to Hit with a Close Combat attack. For that attack, Glancing Hits deal 2 Damage."
+      effect: "This Fighter’s Glancing Hits in Close Combat deal 2 Damage instead of 1."
     },
     {
       id: "mindOnMission",
@@ -1521,7 +1519,7 @@
       name: "Feed on Pain",
       category: "Utility",
       points: 0,
-      effect: "If this Fighter slays an enemy Fighter with a Close Combat attack, it regains 3+D3 lost HP."
+      effect: "Once per turn, when this Fighter deals Damage to an Enemy Fighter in Close Combat, it regains 1 HP. If the attack Slays the Enemy Fighter, it regains 3+D3 HP instead. A Fighter cannot regain HP beyond its starting HP."
     }
   ];
 
@@ -1733,7 +1731,7 @@
       name: "Medipack Kit (+)",
       category: "Utility",
       points: 4,
-      effect: "1 AP: Friendly Fighter within 1\" regains 2D3 lost HP.",
+      effect: "1 AP: Friendly Fighter within 1\" regains 2D3 lost HP. Once per turn only.",
       wr: {
         name: "Healing Potions (+)"
       }
@@ -1755,7 +1753,7 @@
       points: "+33% Stat cost",
       dynamicType: "percentStats",
       dynamicFactor: 0.3333333333333333,
-      effect: "1 AP: Reposition up to 12\", ignoring terrain/height (Counts as a Move). Then roll D12; on 1–2 suffer D3 MW and may take no further actions this activation.",
+      effect: "1 AP, once per activation: Place this Fighter anywhere within 12\", ignoring terrain, walls and height, but not within 1\" of Enemy Fighters. May be used while Locked in Combat. Then roll a D12: on a 1, the Fighter suffers D3 MW. Counts as a Move.",
       wr: {
         name: "Magical Teleport Artifact (+)"
       }
@@ -1767,7 +1765,7 @@
       points: "+33% Stat cost",
       dynamicType: "percentStats",
       dynamicFactor: 0.3333333333333333,
-      effect: "Gains Jump Move: +3\" Move and may ignore terrain and vertical height when repositioning.",
+      effect: "Gains +3\" Move Stat and may ignore terrain and vertical height when repositioning. May ignore Damage from Falling.",
       wr: {
         name: "Flight/Wings/Aerial Device"
       }
@@ -1776,17 +1774,14 @@
       id: "banner",
       name: "Banner (+)",
       category: "Utility",
-      points: 2,
-      effect: "Close Combat and Shooting attacks made by friendly Fighters within 3\" gain Boost (1).",
-      wr: {
-        effect: "Friendly Fighters within 3\" gain Boost (1) on their Close Combat and Shooting attacks."
-      }
+      points: 5,
+      effect: "Friendly Fighters within 3\" gain Reroll (1) on their Close Combat and Shooting attacks."
     },
     {
       id: "demolitions",
       name: "Demolitions (+)",
       category: "Offensive",
-      points: 6,
+      points: 3,
       effect: "Once per game plant an Explosive Device while moving. 1 AP to detonate: ATK 4, Hit 2+, DMG 5/6, Piercing (-2), Burst (2\").",
       wr: {
         name: "Bomb (+)"
@@ -1797,14 +1792,14 @@
       name: "Climbing Equipment",
       category: "Mobility",
       points: 2,
-      effect: "Ignore the first 2\" of vertical repositioning."
+      effect: "Ignore an additional 2\" of vertical repositioning."
     },
     {
       id: "holyRelic",
       name: "Holy Relic (+)",
       category: "Defensive",
-      points: 3,
-      effect: "User may ignore 1 normal damage attack per game.",
+      points: 6,
+      effect: "This Fighter may gain Weaken (3) once per game against a Shooting or Close Combat Attack.",
       wr: {
         name: "Ancient Relic (+)"
       }
@@ -1813,11 +1808,13 @@
       id: "camoCloak",
       name: "Camo Cloak",
       category: "Defensive",
-      points: 4,
-      effect: "While in Cover or Hidden, this Fighter gains Weaken (1). This cannot raise its total Weaken from Cover, Hide and this Cloak above 3.",
+      points: "25% of HP Stat",
+      effect: "While in Cover or Hidden, this Fighter gains Weaken (1) against Ranged Attacks.",
       wr: {
         name: "Enchanted Cloak"
-      }
+      },
+      dynamicType: "percentHp",
+      dynamicFactor: 0.25
     },
     {
       id: "forceField",
@@ -1843,7 +1840,7 @@
       id: "mastercraftedForcefield",
       name: "Mastercrafted Force Field (+)",
       category: "Defensive",
-      points: 10,
+      points: 8,
       effect: "User gains a 7+ Aegis save.",
       wr: {
         name: "Rare Arcane Shield (+)"
@@ -1874,7 +1871,7 @@
       name: "Comms Equipment (+)",
       category: "Utility",
       points: 4,
-      effect: "1 AP: Grant a friendly Fighter within 9\" +1 AP this round.",
+      effect: "1 AP: Grant a visible friendly Fighter within 9\" +1 AP this turn.",
       wr: {
         name: "War Horn/Instrument (+)"
       }
@@ -1900,8 +1897,8 @@
       id: "digitalWeapons",
       name: "Digital Weapons (+)",
       category: "Offensive",
-      points: 2,
-      effect: "At the start of this Fighter’s CC activation, deal 2 MW to the engaged enemy Fighter.",
+      points: 5,
+      effect: "At the start of this Fighter’s Close Combat activation, deal 2 MW to any enemy Fighters Locked in Combat with this Fighter.",
       wr: {
         name: "Clawed Gloves (+)"
       }
@@ -1910,7 +1907,7 @@
       id: "stormShield",
       name: "Storm Shield (+)",
       category: "Defensive",
-      points: 5,
+      points: 12,
       effect: "User gains a 7+ Aegis save and 4 Defense dice in CC when using this shield. May only have Pistol and/or CC weapons as ranged options.",
       wr: {
         name: "Magical Shield (+)"
@@ -1972,19 +1969,9 @@
       name: "Laser Sight",
       category: "Offensive",
       points: 3,
-      effect: "This Fighter’s Ranged weapons with “Rng X” gain +1\" range (except Flamers and Grenades).",
+      effect: "This Fighter’s Ranged weapons with “Rng X” gain +1\" range for every 3\" of range the weapon has. Not for Flamer or Melta weapons.",
       wr: {
         name: "Telescopic Sight"
-      }
-    },
-    {
-      id: "gravShute",
-      name: "Grav Shute/Sliders",
-      category: "Mobility",
-      points: 3,
-      effect: "This Fighter ignores vertical height when dropping down.",
-      wr: {
-        name: "Rope"
       }
     },
     {
@@ -1992,7 +1979,14 @@
       name: "Gorget Protection",
       category: "Defensive",
       points: 4,
-      effect: "Enemy Fighters can only score Critical Hits on 11+ in CC against this Fighter."
+      effect: "Enemy Fighters can only score Critical Hits on 11+ against this Fighter."
+    },
+    {
+      id: "walkItOff",
+      name: "Walk it Off",
+      category: "Defensive",
+      points: 3,
+      effect: "At the start of its activation, this Fighter may roll to remove Poison/Fire tokens before taking damage from them."
     },
     {
       id: "operationalIntelligence",
@@ -2014,23 +2008,21 @@
     },
     {
       id: "hyperstaticField",
-      name: "Hyperstatic Field",
+      name: "Hyperstatic Field (+)",
       category: "Defensive",
-      points: 5,
-      effect: "Whenever an enemy Fighter moves within 1\", roll 3D12; for each 9+ that enemy suffers 1 MW.",
+      points: 6,
+      effect: "Whenever an enemy Fighter ends any Reposition visible to and within 3\" of this Fighter, it suffers 1 MW.",
       wr: {
-        name: "Voltaic Suit"
-      }
+        name: "Voltaic Suit (+)"
+      },
+      oldNames: ["Hyperstatic Field","Voltaic Suit"]
     },
     {
       id: "grenaDier",
       name: "Grenadier",
       category: "Offensive",
-      points: 4,
-      effect: "This Fighter's attacks with Grenades gain Boost (1).",
-      wr: {
-        effect: "This Fighter gains Boost (1) when attacking with Grenades."
-      }
+      points: 5,
+      effect: "This Fighter gains Boost (1) Cover when attacking with Grenades. When using Indirect, its Grenades may target Fighters up to 6\" behind the terrain blocking Line of Sight (instead of 3\")."
     },
     {
       id: "mountBike",
@@ -2065,7 +2057,7 @@
       id: "soulboundWeapon",
       name: "Soulbound Weapon",
       category: "Utility",
-      points: 3,
+      points: 5,
       effect: "Psyker Only. Choose one of this Fighters Close Combat Weapons. For each Close Combat action this Psyker makes, if it rolls one or more Crits, add +1 to the Psykers Manifest Rolls for the rest of the game.",
       wr: {
         effect: "Warlock Only. Choose one of this Fighters Close Combat Weapons. For each Close Combat action this Warlock makes, if it rolls one or more Crits, add +1 to the Warlocks Conjuring Results for the rest of the game."
