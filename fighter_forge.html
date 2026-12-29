@@ -5983,6 +5983,13 @@
 
         padding-left: 14px;
       }
+      html.game-wr .cc-psyker-keyword {
+        font-weight: 900;
+        margin: 0 0 5px 0;
+        color: #111;
+        padding-left: 14px;
+        break-after: avoid-column;
+      }
       html.game-wr .cc-sec + .cc-sec {
         border-top: 1px solid rgba(0, 0, 0, 0.15);
         padding-top: 8px;
@@ -6657,14 +6664,8 @@
             }
             addSection("Abilities", fighter.abilities);
             addSection("Leader Abilities", fighter.leaderAbilities);
-            var psykerKeyword =
-              B28.game.cardPowerStyle === "keyword"
-                ? fighter.isMasterWarlock
-                  ? B28.T.masterPsyker
-                  : fighter.isWarlock
-                    ? B28.T.psyker
-                    : ""
-                : "";
+            // "+++ Psyker +++" / "+++ Warlock +++" line above the powers (both games)
+            var psykerKeyword = fighter.isMasterWarlock ? B28.T.masterPsyker : fighter.isWarlock ? B28.T.psyker : "";
             addSection(B28.T.powers, fighter.spells, null, psykerKeyword);
             addSection("Equipment", fighter.equipment);
 
