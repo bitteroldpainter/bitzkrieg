@@ -706,10 +706,14 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
       for (const it of srcArray) {
         if (String(it.id) === impId) return it;
       }
+      // Merged or renamed items list their old ids
+      for (const it of srcArray) {
+        if (it.oldIds && it.oldIds.includes(impId)) return it;
+      }
     }
     if (impName) {
       for (const it of srcArray) {
-        if (String(it.name) === impName) return it;
+        if (String(it.name) === impName || (it.oldNames && it.oldNames.includes(impName))) return it;
       }
     }
     return null;

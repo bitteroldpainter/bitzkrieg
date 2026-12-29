@@ -90,22 +90,22 @@
         {
           key: "pistols",
           label: "Pistols/Grenades",
-          ids: ["arcPistol", "autoLaspistol", "boltPistol", "handFlamer", "meltaPistol", "phosphorBlastPistol", "plasmaPistol", "rokkitPistol", "slugga", "warpflamePistol", "fragGrenade", "krakGrenade", "meltaBomb", "diylightPistol", "diymediumPistol", "diyheavyPistol"]
+          ids: ["arcPistol", "autoLaspistol", "boltPistol", "handFlamer", "meltaPistol", "phosphorBlastPistol", "plasmaPistol", "rokkitPistol", "slugga", "warpflamePistol", "fragGrenade", "krakGrenade", "meltaBomb", "diymediumPistol", "diyheavyPistol"]
         },
         {
           key: "light",
           label: "Light/Medium Ranged",
-          ids: ["autoLasgun", "boltGun", "gaussBlaster", "hvyShotgun", "infernoBoltGun", "ionRifle", "neutronBlaster", "pulseCarbine", "shotgun", "shoota", "shurikenRifle", "teslaCarbine", "burstCannon", "diylightRifle", "diymediumRifle", "diyheavyRifle"]
+          ids: ["autoLasgun", "boltGun", "gaussBlaster", "hvyShotgun", "armourPiercingRifle", "ionRifle", "neutronBlaster", "pulseCarbine", "shotgun", "shoota", "teslaCarbine", "burstCannon", "diylightRifle", "diymediumRifle", "diyheavyRifle"]
         },
         {
           key: "special",
           label: "Special",
-          ids: ["flamer", "grenadeLauncher", "meltaGun", "neutronRailRifle", "plasmaGun", "scopedBigShoota", "shredder", "sniperRifle", "synapticDisintegrator", "warpflamer"]
+          ids: ["flamer", "grenadeLauncher", "meltaGun", "neutronRailRifle", "plasmaGun", "shredder", "warpflamer", "breathWeaponBeasts"]
         },
         {
           key: "heavy",
           label: "Heavy",
-          ids: ["eavyRokkitLauncha", "bigShoota", "chaincannon", "fragCannon", "heavyBolter", "heavyFlamer", "heavyStubber", "lascannon", "missileLauncher", "multiMelta", "plasmaCannon", "rokkitLauncha", "shurikenCannon", "soulreaperCannon", "wraithCannon", "diyheavyantiinfantryGun", "diyheavyantieliteGun", "diyheavyantitankGun"]
+          ids: ["eavyRokkitLauncha", "bigShoota", "chaincannon", "fragCannon", "heavyBolter", "heavyFlamer", "heavyStubber", "lascannon", "missileLauncher", "multiMelta", "plasmaCannon", "rokkitLauncha", "shurikenCannon", "soulreaperCannon", "wraithCannon", "diyheavyantiinfantryGun", "diyheavyantieliteGun", "diyheavyantitankGun", "scopedBigShoota", "sniperRifle", "synapticDisintegrator", "largeBreathWeapon"]
         }
       ]
     },
@@ -148,7 +148,7 @@
         {
           key: "pistols",
           label: "Pistols/Grenades",
-          ids: ["blackpowderPistol", "handCrossbow", "throwingKnives", "thrownGlassOrbExplosive", "thrownGlassOrbFire", "thrownGlassOrbPoison", "thrownRock", "thrownSpear"]
+          ids: ["blackpowderPistol", "blackpowderRepeaterPistol", "handCrossbow", "throwingKnives", "thrownGlassOrbExplosive", "thrownGlassOrbFire", "thrownGlassOrbPoison", "thrownRock", "thrownSpear"]
         },
         {
           key: "light",
@@ -163,7 +163,7 @@
         {
           key: "heavy",
           label: "Heavy",
-          ids: ["longBow", "repeaterBlackpowderGun", "repeatingCrossbow", "rocketGun"]
+          ids: ["longBow", "repeaterBlackpowderGun", "repeatingCrossbow", "rocketGun", "largeBreathWeapon"]
         }
       ]
     }
@@ -264,12 +264,6 @@
       games: ["wr"]
     },
     {
-      id: "beastClawsBite",
-      name: "Beast Claws/Bite",
-      points: 2,
-      profile: "ATK User, Hit User, DMG 3/4"
-    },
-    {
       id: "bigBladeAxe",
       name: "Big Blade/Axe",
       points: 3,
@@ -277,23 +271,24 @@
     },
     {
       id: "clubMace",
-      name: "Club/Maze",
+      name: "Club/Mace",
       points: 3,
       profile: "ATK User, Hit User, DMG 4/4",
-      games: ["wr"]
+      games: ["wr"],
+      oldNames: ["Club/Maze"]
     },
     {
       id: "spear",
       name: "Spear",
       points: 3,
-      profile: "ATK User, Hit User, DMG 3/3, Rng 2\"",
+      profile: "ATK User, Hit User, DMG 3/4, Rng 2\"",
       games: ["wr"]
     },
     {
       id: "staff",
       name: "Staff",
-      points: 3,
-      profile: "ATK User, Hit User, DMG 4/4",
+      points: 2,
+      profile: "ATK User, Hit User, DMG 3/3, Rng 2\"",
       games: ["wr"]
     },
     {
@@ -307,7 +302,7 @@
       id: "halberd",
       name: "Halberd",
       points: 4,
-      profile: "ATK User, Hit User, DMG 3/4, Rng 2\"",
+      profile: "ATK User, Hit User, DMG 4/4, Rng 2\"",
       games: ["wr"]
     },
     {
@@ -326,9 +321,11 @@
     },
     {
       id: "bladeAxe",
-      name: "Blade/Axe",
+      name: "Blade/Beast Claws",
       points: 2,
-      profile: "ATK User, Hit User, DMG 3/4"
+      profile: "ATK User, Hit User, DMG 3/4",
+      oldIds: ["beastClawsBite"],
+      oldNames: ["Blade/Axe","Beast Claws/Bite"]
     },
     {
       id: "chainsword",
@@ -349,14 +346,14 @@
     {
       id: "greatHammer",
       name: "Great Hammer",
-      points: 7,
+      points: 5,
       profile: "ATK User, Hit User-2, DMG 5/7, Reroll (1)",
       games: ["wr"]
     },
     {
       id: "hugeHammerAxeBlade",
       name: "Huge Hammer/Axe/Blade",
-      points: 6,
+      points: 7,
       profile: "ATK User, Hit User, DMG 5/6, Reroll (1)"
     },
     {
@@ -368,16 +365,14 @@
     {
       id: "poisonedKnife",
       name: "Poisoned Knife",
-      points: 3,
-      profile: "ATK User, Hit User, DMG 3/4, Poison",
-      games: ["mortalis"]
+      points: 4,
+      profile: "ATK User, Hit User, DMG 3/4, Poison"
     },
     {
       id: "poisonedWeapon",
       name: "Poisoned Weapon",
-      points: 6,
-      profile: "ATK User, Hit User, DMG 4/5, Poison, Reroll (1)",
-      games: ["mortalis"]
+      points: 8,
+      profile: "ATK User, Hit User, DMG 4/5, Poison, Reroll (1)"
     },
     {
       id: "powerFist",
@@ -389,7 +384,7 @@
     {
       id: "powerKnife",
       name: "Power Knife",
-      points: 4,
+      points: 5,
       profile: "ATK User, Hit User, DMG 3/5, Crits on 9+",
       games: ["mortalis"]
     },
@@ -417,9 +412,11 @@
     {
       id: "psychicStaff",
       name: "Psychic Staff",
-      points: 8,
+      points: 9,
       profile: "ATK User, Hit User, DMG 4/6, Crits on 9+, Fire",
-      games: ["mortalis"]
+      wr: {
+        name: "Rune Staff"
+      }
     },
     {
       id: "thunderHammer",
@@ -441,8 +438,15 @@
     {
       id: "blackpowderPistol",
       name: "Blackpowder Pistol",
-      points: 4,
-      profile: "ATK 4, Hit User, DMG 4/5, Rng 8\", Piercing (-3), Risky",
+      points: 5,
+      profile: "ATK 4, Hit User, DMG 4/5, Rng 6\", Piercing (-3), Risky",
+      games: ["wr"]
+    },
+    {
+      id: "blackpowderRepeaterPistol",
+      name: "Black Powder Repeater Pistol",
+      points: 6,
+      profile: "ATK 6, Hit User-2, DMG 4/5, Rng 6\", Piercing (-3), Risky",
       games: ["wr"]
     },
     {
@@ -469,9 +473,14 @@
     {
       id: "breathWeaponBeasts",
       name: "Breath Weapon (Beasts)",
-      points: 6,
-      profile: "ATK 4, Hit User+2, DMG 3/4, Rng 6\", Boost (2) Cover, Piercing (-2), Torrent (1\"), Fire",
-      games: ["wr"]
+      points: 8,
+      profile: "ATK 4, Hit User+2 (Ranged only), DMG 3/4, Rng 6\" (Ranged only), Boost (2) Cover, Piercing (-2), Burst (1\") (Ranged only), Fire, Versatile"
+    },
+    {
+      id: "largeBreathWeapon",
+      name: "Large Breath Weapon (Beasts)",
+      points: 11,
+      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\", Boost (2) Cover, Piercing (-2), Burst (2\"), Fire (2), Heavy (Dash)"
     },
     {
       id: "crossbow",
@@ -484,7 +493,7 @@
       id: "flamespurter",
       name: "Flamespurter",
       points: 5,
-      profile: "ATK 4, Hit User+2, DMG 3/4, Rng 6\", Boost (2) Cover, Torrent (1\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 3/4, Rng 6\", Boost (2) Cover, Burst (1\"), Fire",
       games: ["wr"]
     },
     {
@@ -496,10 +505,11 @@
     },
     {
       id: "longBow",
-      name: "Long Bow",
-      points: 3,
+      name: "Longbow",
+      points: 4,
       profile: "ATK 4, Hit User, DMG 4/5, Heavy (Dash)",
-      games: ["wr"]
+      games: ["wr"],
+      oldNames: ["Long Bow"]
     },
     {
       id: "repeaterBlackpowderGun",
@@ -519,42 +529,43 @@
       id: "rocketGun",
       name: "Rocket Gun",
       points: 8,
-      profile: "ATK 5, Hit User, DMG 4/5, Blast (1\"), Heavy (Dash)",
+      profile: "ATK 5, Hit User, DMG 4/5, Burst (1\"), Heavy (Dash)",
       games: ["wr"]
     },
     {
       id: "sling",
       name: "Sling",
       points: 2,
-      profile: "ATK 4, Hit User, DMG 2/3, Rng 8\"",
+      profile: "ATK 4, Hit User, DMG 2/3, Rng 6\", Quick",
       games: ["wr"]
     },
     {
       id: "throwingKnives",
       name: "Throwing Knives",
       points: 3,
-      profile: "ATK 4, Hit User, DMG 3/4, Rng 6\"",
+      profile: "ATK 4, Hit User, DMG 3/4, Rng 6\", Quick, Versatile",
       games: ["wr"]
     },
     {
       id: "thrownGlassOrbExplosive",
-      name: "Thrown Glass Orb – Explosive",
-      points: 6,
-      profile: "ATK 4, Hit User-2, DMG 2/4, Rng 6\", Blast (2\"), Boost (1) Cover",
-      games: ["wr"]
+      name: "Thrown Glass Orb – High Explosives",
+      points: 5,
+      profile: "ATK 4, Hit User-2, DMG 4/5, Rng 6\", Burst (1\"), Boost (2) Cover, Indirect",
+      games: ["wr"],
+      oldNames: ["Thrown Glass Orb – Explosive"]
     },
     {
       id: "thrownGlassOrbFire",
       name: "Thrown Glass Orb – Fire",
       points: 6,
-      profile: "ATK 4, Hit User-2, DMG 2/4, Rng 6\", Torrent (1\"), Boost (2) Cover, Fire",
+      profile: "ATK 4, Hit User-2, DMG 3/4, Rng 6\", Burst (1\"), Boost (1) Cover, Fire, Indirect",
       games: ["wr"]
     },
     {
       id: "thrownGlassOrbPoison",
       name: "Thrown Glass Orb – Poison",
-      points: 6,
-      profile: "ATK 4, Hit User-2, DMG 4/5, Rng 6\", Piercing (-2), Boost (1) Cover, Poison",
+      points: 7,
+      profile: "ATK 4, Hit User-2, DMG 2/4, Rng 6\", Piercing (-5), Boost (2) Cover, Poison, Indirect",
       games: ["wr"]
     },
     {
@@ -574,8 +585,8 @@
     {
       id: "arcPistol",
       name: "Arc Pistol",
-      points: 6,
-      profile: "ATK 4, Hit User, DMG 4/5, Rng 6\", Piercing (-3)",
+      points: 5,
+      profile: "ATK 4, Hit User, DMG 4/5, Rng 6\", Piercing Crits (-2)",
       games: ["mortalis"]
     },
     {
@@ -589,14 +600,14 @@
       id: "boltPistol",
       name: "Bolt Pistol",
       points: 3,
-      profile: "ATK 4, Hit User, DMG 3/4, Rng 6\", Piercing Crits (-2), Quick",
+      profile: "ATK 4, Hit User, DMG 3/4, Rng 6\", Piercing Crits (-2)",
       games: ["mortalis"]
     },
     {
       id: "handFlamer",
       name: "Hand Flamer",
-      points: 4,
-      profile: "ATK 4, Hit User+2, DMG 3/4, Rng 6\", Boost (2) Cover, Torrent (1\"), Fire",
+      points: 5,
+      profile: "ATK 4, Hit User+2, DMG 2/3, Rng 4\", Boost (2) Cover, Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
@@ -609,23 +620,23 @@
     {
       id: "phosphorBlastPistol",
       name: "Phosphor Blast Pistol",
-      points: 4,
-      profile: "ATK 4, Hit User, DMG 3/4, Rng 6\", Blast (1\"), Quick",
+      points: 3,
+      profile: "ATK 4, Hit User, DMG 3/4, Rng 6\", Burst (1\")",
       games: ["mortalis"]
     },
     {
       id: "plasmaPistol",
       name: "Plasma Pistol",
-      points: 7,
-      profile: "ATK 4, Hit User, DMG (Std) 4/5, Rng 6\", Piercing (-3), Crits on 9+; (Supercharged): DMG 5/6, Rng 6\", Piercing (-4), Crits on 9+, Risky",
+      points: 6,
+      profile: "ATK 4, Hit User, DMG (Std) 3/5, Rng 6\", Piercing (-2); (Supercharged): DMG 4/5, Rng 6\", Piercing (-2), Crits on 9+, Risky",
       cardProfiles: [
         {
           label: "Standard",
-          profile: "ATK 4, Hit User, DMG 4/5, Rng 6\", Piercing (-3), Crits on 9+"
+          profile: "ATK 4, Hit User, DMG 3/5, Rng 6\", Piercing (-2)"
         },
         {
           label: "Supercharged",
-          profile: "ATK 4, Hit User, DMG 5/6, Rng 6\", Piercing (-4), Crits on 9+, Risky"
+          profile: "ATK 4, Hit User, DMG 4/5, Rng 6\", Piercing (-2), Crits on 9+, Risky"
         }
       ],
       games: ["mortalis"]
@@ -633,8 +644,8 @@
     {
       id: "rokkitPistol",
       name: "Rokkit Pistol",
-      points: 7,
-      profile: "ATK 6, Hit User, DMG 4/5, Rng 6\", Blast (1\")",
+      points: 5,
+      profile: "ATK 6, Hit User-2, DMG 2/4, Rng 6\", Burst (1\")",
       games: ["mortalis"]
     },
     {
@@ -648,35 +659,28 @@
       id: "warpflamePistol",
       name: "Warpflame Pistol",
       points: 6,
-      profile: "ATK 4, Hit User+2, DMG 3/4, Rng 6\", Boost (2) Cover, Piercing (-2), Torrent (1\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 2/3, Rng 4\", Boost (2) Cover, Piercing Crits (-2), Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
       id: "fragGrenade",
       name: "Frag Grenades",
       points: 5,
-      profile: "ATK 4, Hit User-2, DMG 2/4, Rng 6\", Blast (2\"), Boost (1) Cover, Quick",
+      profile: "ATK 4, Hit User-2, DMG 2/4, Rng 6\", Burst (2\"), Boost (1) Cover, Indirect",
       games: ["mortalis"]
     },
     {
       id: "krakGrenade",
       name: "Krak Grenades",
       points: 6,
-      profile: "ATK 4, Hit User-2, DMG 4/5, Rng 6\", Piercing (-2), Quick",
+      profile: "ATK 4, Hit User-2, DMG 4/5, Rng 6\", Piercing (-2), Indirect",
       games: ["mortalis"]
     },
     {
       id: "meltaBomb",
       name: "Melta Grenades",
-      points: 8,
-      profile: "ATK 4, Hit User-2, DMG 5/6, Rng 6\", Blast (2\"), Piercing (-2)",
-      games: ["mortalis"]
-    },
-    {
-      id: "diylightPistol",
-      name: "DIY Light Pistol",
-      points: 2,
-      profile: "ATK 4, Hit User, DMG 2/3, Rng 6\", Quick",
+      points: 10,
+      profile: "ATK 4, Hit User-2, DMG 5/6, Rng 6\", Piercing (-5), MW (4), Indirect",
       games: ["mortalis"]
     },
     {
@@ -717,16 +721,18 @@
     {
       id: "hvyShotgun",
       name: "Hvy. Shotgun",
-      points: 4,
+      points: 6,
       profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\"",
       games: ["mortalis"]
     },
     {
-      id: "infernoBoltGun",
-      name: "Inferno Bolt Gun",
+      id: "armourPiercingRifle",
+      name: "Armour Piercing Rifle",
       points: 6,
       profile: "ATK 4, Hit User, DMG 3/4, Piercing (-2)",
-      games: ["mortalis"]
+      games: ["mortalis"],
+      oldIds: ["infernoBoltGun","shurikenRifle"],
+      oldNames: ["Inferno Bolt Gun","Shuriken Rifle"]
     },
     {
       id: "ionRifle",
@@ -745,14 +751,14 @@
     {
       id: "pulseCarbine",
       name: "Pulse Carbine",
-      points: 5,
+      points: 7,
       profile: "ATK 4, Hit User, DMG 4/5, Reroll (1)",
       games: ["mortalis"]
     },
     {
       id: "shotgun",
       name: "Shotgun",
-      points: 3,
+      points: 5,
       profile: "ATK 4, Hit User+2, DMG 3/3, Rng 8\"",
       games: ["mortalis"]
     },
@@ -764,16 +770,9 @@
       games: ["mortalis"]
     },
     {
-      id: "shurikenRifle",
-      name: "Shuriken Rifle",
-      points: 6,
-      profile: "ATK 4, Hit User, DMG 3/4, Piercing (-2)",
-      games: ["mortalis"]
-    },
-    {
       id: "teslaCarbine",
       name: "Tesla Carbine",
-      points: 6,
+      points: 8,
       profile: "ATK 5, Hit User, DMG 3/3, Deals MW (2) to Fighters within 2\" of target",
       games: ["mortalis"]
     },
@@ -809,18 +808,18 @@
       id: "flamer",
       name: "Flamer",
       points: 8,
-      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 10\", Boost (2) Cover, Torrent (2\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\", Boost (2) Cover, Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
       id: "grenadeLauncher",
       name: "Grenade Launcher",
       points: 8,
-      profile: "ATK 4, Hit User, DMG (Frag) 2/4, Blast (2\"); (Krak): DMG 4/5, Piercing (-2)",
+      profile: "ATK 4, Hit User, DMG (Frag) 2/4, Burst (2\"); (Krak): DMG 4/5, Piercing (-2)",
       cardProfiles: [
         {
           label: "Frag",
-          profile: "ATK 4, Hit User, DMG 2/4, Blast (2\")"
+          profile: "ATK 4, Hit User, DMG 2/4, Burst (2\")"
         },
         {
           label: "Krak",
@@ -863,7 +862,7 @@
     {
       id: "scopedBigShoota",
       name: "Scoped Big Shoota",
-      points: 8,
+      points: 9,
       profile: "ATK 5, Hit User+1, DMG 3/3, MW (2), Heavy (Dash)",
       games: ["mortalis"]
     },
@@ -878,28 +877,28 @@
       id: "sniperRifle",
       name: "Sniper Rifle",
       points: 12,
-      profile: "ATK 4, Hit User+1, DMG 3/3, Piercing (-2), Boost (1) Cover, MW (3), Crits on 9+",
+      profile: "ATK 4, Hit User+1, DMG 3/3, Piercing (-2), Boost (1) Cover, MW (3), Crits on 9+, Heavy (Dash)",
       games: ["mortalis"]
     },
     {
       id: "synapticDisintegrator",
       name: "Synaptic Disintegrator",
       points: 11,
-      profile: "ATK 4, Hit User+1, DMG 4/3, Piercing (-4), Boost (1) Cover, MW (1), Crits on 9+",
+      profile: "ATK 4, Hit User+1, DMG 4/3, Piercing (-4), Boost (1) Cover, MW (1), Crits on 9+, Heavy (Dash)",
       games: ["mortalis"]
     },
     {
       id: "warpflamer",
       name: "Warpflamer",
       points: 10,
-      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\", Boost (2) Cover, Torrent (2\"), Piercing (-2), Fire",
+      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\", Boost (2) Cover, Piercing (-2), Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
       id: "eavyRokkitLauncha",
       name: "‘Eavy Rokkit Launcha",
       points: 12,
-      profile: "ATK 6, Hit User, DMG 4/5, Blast (1\"), Heavy (Dash)",
+      profile: "ATK 6, Hit User, DMG 4/5, Burst (2\"), Heavy (Dash)",
       games: ["mortalis"]
     },
     {
@@ -920,11 +919,11 @@
       id: "fragCannon",
       name: "Frag Cannon",
       points: 10,
-      profile: "ATK 4, Hit User, DMG (Shell) 5/7, Piercing (-3); (Shrapnel): DMG 4/5, Blast (2\")",
+      profile: "ATK 4, Hit User, DMG (Shell) 5/7, Piercing (-3); (Shrapnel): DMG 4/5, Burst (2\")",
       cardProfiles: [
         {
           label: "Shrapnel",
-          profile: "ATK 4, Hit User, DMG 4/5, Blast (2\")"
+          profile: "ATK 4, Hit User, DMG 4/5, Burst (2\")"
         },
         {
           label: "Shell",
@@ -944,7 +943,7 @@
       id: "heavyFlamer",
       name: "Heavy Flamer",
       points: 11,
-      profile: "ATK 4, Hit User+2, DMG 5/5, Rng 10\", Boost (2) Cover, Piercing (-2), Torrent (2\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 4/5, Rng 8\", Boost (2) Cover, Burst (2\"), Fire (2), Heavy (Dash)",
       games: ["mortalis"]
     },
     {
@@ -965,7 +964,7 @@
       id: "missileLauncher",
       name: "Missile Launcher",
       points: 10,
-      profile: "Mode (Krak): ATK 4, Hit User, DMG 6/7, Piercing (-3), Heavy (Dash); (Frag): DMG 4/5, Blast (2\"), Piercing Crits (-2), Heavy (Dash)",
+      profile: "Mode (Krak): ATK 4, Hit User, DMG 6/7, Piercing (-3), Heavy (Dash); (Frag): DMG 4/5, Burst (2\"), Piercing Crits (-2), Heavy (Dash)",
       cardProfiles: [
         {
           label: "Krak",
@@ -973,7 +972,7 @@
         },
         {
           label: "Frag",
-          profile: "ATK 4, Hit User, DMG 4/5, Piercing Crits (-2), Blast 2\", Heavy (Dash)"
+          profile: "ATK 4, Hit User, DMG 4/5, Piercing Crits (-2), Burst (2\"), Heavy (Dash)"
         }
       ],
       games: ["mortalis"]
@@ -989,15 +988,15 @@
       id: "plasmaCannon",
       name: "Plasma Cannon",
       points: 12,
-      profile: "Mode (Std): ATK 4, Hit User, DMG 5/6, Blast (2\"), Piercing (-3), Heavy (Dash), Crits on 9+; (Supercharged): DMG 6/6, Blast (2\"), Piercing (-4), Heavy (Dash), Crits on 9+, Risky",
+      profile: "Mode (Std): ATK 4, Hit User, DMG 5/6, Burst (2\"), Piercing (-3), Heavy (Dash), Crits on 9+; (Supercharged): DMG 6/6, Burst (2\"), Piercing (-4), Heavy (Dash), Crits on 9+, Risky",
       cardProfiles: [
         {
           label: "Standard",
-          profile: "ATK 4, Hit User, DMG 5/6, Piercing (-3), Blast (2\"),Heavy (Dash), Crits on 9+"
+          profile: "ATK 4, Hit User, DMG 5/6, Piercing (-3), Burst (2\"),Heavy (Dash), Crits on 9+"
         },
         {
           label: "Supercharge",
-          profile: "ATK 4, Hit User, DMG 6/6, Piercing (-4), Blast 2\", Heavy (Dash), Crits on 9+, Risky"
+          profile: "ATK 4, Hit User, DMG 6/6, Piercing (-4), Burst (2\"), Heavy (Dash), Crits on 9+, Risky"
         }
       ],
       games: ["mortalis"]
@@ -1005,8 +1004,8 @@
     {
       id: "rokkitLauncha",
       name: "Rokkit Launcha",
-      points: 9,
-      profile: "ATK 6, Hit User, DMG 4/5, Blast (1\")",
+      points: 8,
+      profile: "ATK 6, Hit User-2, DMG 4/5, Burst (2\")",
       games: ["mortalis"]
     },
     {
@@ -1788,7 +1787,7 @@
       name: "Demolitions (+)",
       category: "Offensive",
       points: 6,
-      effect: "Once per game plant an Explosive Device while moving. 1 AP to detonate: ATK 4, Hit 2+, DMG 5/6, Piercing (-2), Blast (2\").",
+      effect: "Once per game plant an Explosive Device while moving. 1 AP to detonate: ATK 4, Hit 2+, DMG 5/6, Piercing (-2), Burst (2\").",
       wr: {
         name: "Bomb (+)"
       }
@@ -1963,7 +1962,7 @@
       name: "Targeting Designator (+)",
       category: "Offensive",
       points: 14,
-      effect: "Gain an additional Ranged weapon: Cannon Strike – ATK 4, Hit 6+, DMG 3/5, Blast (2\"), Heavy (Dash), may be used while Hidden.",
+      effect: "Gain an additional Ranged weapon: Cannon Strike – ATK 4, Hit 6+, DMG 3/5, Burst (2\"), Heavy (Dash), may be used while Hidden.",
       wr: {
         name: "Cannons behind the Lines (+)"
       }

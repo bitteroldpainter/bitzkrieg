@@ -2383,9 +2383,15 @@
             }
           }
         }
+        // True if a saved name is just an older name of the item (not a player's rename)
         function isLegacyNameFor(id, name) {
           var l = LEGACY_ABILITY_NAMES[id];
-          return !!(l && l.indexOf(name) !== -1);
+          if (l && l.indexOf(name) !== -1) return true;
+          var lists = [CC_WEAPONS, RANGED_WEAPONS, FIGHTER_ABILITIES, LEADER_ABILITIES, EQUIPMENT];
+          for (var a = 0; a < lists.length; a++)
+            for (var b = 0; b < lists[a].length; b++)
+              if (lists[a][b].id === id && lists[a][b].oldNames && lists[a][b].oldNames.indexOf(name) !== -1) return true;
+          return false;
         }
         // Dynamic costs that depend on weapons / the whole Fighter.
         // Gunslinger costs the same as the Fighter's most expensive Pistol (Pistols/Grenades category)
@@ -3572,11 +3578,16 @@
                 it = srcArray[i];
                 if (String(it.id) === impId) return it;
               }
+              // Merged or renamed items list their old ids
+              for (i = 0; i < srcArray.length; i++) {
+                it = srcArray[i];
+                if (it.oldIds && it.oldIds.indexOf(impId) !== -1) return it;
+              }
             }
             if (impName) {
               for (i = 0; i < srcArray.length; i++) {
                 it = srcArray[i];
-                if (String(it.name) === impName) return it;
+                if (String(it.name) === impName || (it.oldNames && it.oldNames.indexOf(impName) !== -1)) return it;
               }
             }
             return null;
