@@ -3125,7 +3125,7 @@
               '      <div class="item-detail">' +
               (isSpell
                 ? String(it.profile || it.effect || "").replace(
-                    /(^|<br\s*\/?>\s*)(Range:|Effect:|Critical Manifestation:|Critical Conjuring:)/gim,
+                    /(^|<br\s*\/?>\s*)(Range:|Effect:|Critical Manifestation:|Critical Channeling:)/gim,
                     "$1<strong>$2</strong>",
                   )
                 : it.profile || it.effect || "") +
@@ -3189,7 +3189,7 @@
                 '      <div class="item-detail">' +
                 (isSpell
                   ? String(a.profile || a.effect || "").replace(
-                      /(^|<br\s*\/?>\s*)(Range:|Effect:|Critical Manifestation:|Critical Conjuring:)/gim,
+                      /(^|<br\s*\/?>\s*)(Range:|Effect:|Critical Manifestation:|Critical Channeling:)/gim,
                       "$1<strong>$2</strong>",
                     )
                   : a.profile || a.effect || "") +
@@ -6613,7 +6613,7 @@
                         line = line.trim();
                         if (!line) return "";
                         var m = line.match(
-                          /^(Range:|Effect:|Critical Manifestation:|Critical Conjuring:)\s*(.*)$/,
+                          /^(Range:|Effect:|Critical Manifestation:|Critical Channeling:)\s*(.*)$/,
                         );
                         if (m)
                           return (

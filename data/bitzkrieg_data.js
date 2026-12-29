@@ -123,7 +123,7 @@
         powersShort: "Spells",
         cv: "CV",
         cvSuffix: "",
-        critLabel: "Critical Conjuring",
+        critLabel: "Critical Channeling",
         team: "Warband",
         teamLower: "warband",
         teams: "Warbands",
@@ -1309,9 +1309,9 @@
       name: "Sacrificial Follower",
       category: "Utility",
       points: 4,
-      effect: "For each Sacrificial Follower within 6\" of a Friendly Psyker, add 1 Warp Dice to your Warp Dice Pool each turn. If within 3\" of the Psyker, a Sacrificial Follower may suffer any effects of Perils of the Warp instead of the Psyker. Choose who suffers before rolling.",
+      effect: "For each Sacrificial Follower within 6\" of a Friendly Psyker, that Psyker may roll 1 extra Warp Dice when Manifesting or Denying. If within 3\" of the Psyker, a Sacrificial Follower may suffer any Perils of the Warp instead of the Psyker. Choose who suffers before rolling.",
       wr: {
-        effect: "For each Sacrificial Follower within 6\" of a Friendly Warlock, that Warlock may roll 1 extra Aether Dice when Conjuring or Denying. If within 3\" of the Warlock, a Sacrificial Follower may suffer any Magic Backlash instead of the Warlock. Choose who suffers before rolling."
+        effect: "For each Sacrificial Follower within 6\" of a Friendly Warlock, that Warlock may roll 1 extra Aether Dice when Channeling or Denying. If within 3\" of the Warlock, a Sacrificial Follower may suffer any Aether Backlash instead of the Warlock. Choose who suffers before rolling."
       }
     },
     {
@@ -1321,7 +1321,7 @@
       points: 4,
       effect: "Psyker Only. When this Psyker is Slain, before removing it from the Battlefield, it may immediately perform one last Manifestation, made exactly like a normal Manifestation, with the risk of Perils.",
       wr: {
-        effect: "Warlock Only. When this Warlock is Slain, before removing it from the Battlefield, it may immediately perform one last Conjuring Action, made exactly like a normal Conjuring Action, with the risk of Magic Backlash."
+        effect: "Warlock Only. When this Warlock is Slain, before removing it from the Battlefield, it may immediately perform one last Channeling Action, made exactly like a normal Channeling Action, with the risk of Aether Backlash."
       }
     },
     {
@@ -1331,7 +1331,7 @@
       points: 3,
       effect: "Any Psykers within 12\" of this Fighter treat both Natural 1's and Natural 2's as Triggers for Perils of the Warp.",
       wr: {
-        effect: "Any Warlocks within 12\" of this Fighter treat both Natural 1's and Natural 2's on Aether Dice as triggers for Magic Backlash."
+        effect: "Any Warlocks within 12\" of this Fighter treat both Natural 1's and Natural 2's on Aether Dice as triggers for Aether Backlash."
       }
     },
     {
@@ -1342,7 +1342,7 @@
       effect: "Psyker Only. This Psyker may choose to gain a +2 to its Manifest Roll at any time, but Natural 2's trigger Perils and Natural 1's trigger TWO rolls on the Perils table. Choose before rolling, and if both triggers appear, only 1's are applied.",
       wr: {
         name: "Reckless Warlock",
-        effect: "Warlock Only. This Warlock may choose to add +2 to its Conjuring Result at any time, but Natural 2's trigger Magic Backlash and Natural 1's trigger TWO rolls on the Magic Backlash table. Choose before rolling, and if both triggers appear, only 1's are applied."
+        effect: "Warlock Only. This Warlock may choose to add +2 to its Channeling Result at any time, but Natural 2's trigger Aether Backlash and Natural 1's trigger TWO rolls on the Aether Backlash table. Choose before rolling, and if both triggers appear, only 1's are applied."
       }
     },
     {
@@ -1532,7 +1532,7 @@
       cv: 9,
       effect: "Range: 12\"<br><br>Effect: Pick a point within 12\". All models within 2\" of impact suffer 3 Mortal Wounds each.<br><br>Critical Manifestation: Same as above, but radius increases to 4” and the Psyker suffers 1 Mortal Wound.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Pick a point within 12\". All models within 2\" of impact suffer 3 Mortal Wounds each.<br><br>Critical Conjuring: Same as above, but radius increases to 4” and the Warlock suffers 1 Mortal Wound."
+        effect: "Range: 12\"<br><br>Effect: Pick a point within 12\". All models within 2\" of impact suffer 3 Mortal Wounds each.<br><br>Critical Channeling: Same as above, but radius increases to 4” and the Warlock suffers 1 Mortal Wound."
       }
     },
     {
@@ -1543,7 +1543,7 @@
       cv: 7,
       effect: "Range: 12\"<br><br>Effect: Target suffers 3 MW and is moved 2\" directly away from the Psyker.<br><br>Critical Manifestation: Target suffers 4 MW and is moved 4\" directly away.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Target suffers 3 MW and is moved 2\" directly away from the Warlock.<br><br>Critical Conjuring: Target suffers 4 MW and is moved 4\" directly away."
+        effect: "Range: 12\"<br><br>Effect: Target suffers 3 MW and is moved 2\" directly away from the Warlock.<br><br>Critical Channeling: Target suffers 4 MW and is moved 4\" directly away."
       }
     },
     {
@@ -1554,7 +1554,7 @@
       cv: 7,
       effect: "Range: 12\"<br><br>Effect: Target suffers 3 MW and gains a Fire token.<br><br>Critical Manifestation: Target suffers 5 MW and gains a Fire token.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Target suffers 3 MW and gains a Fire token.<br><br>Critical Conjuring: Target suffers 5 MW and gains a Fire token."
+        effect: "Range: 12\"<br><br>Effect: Target suffers 3 MW and gains a Fire token.<br><br>Critical Channeling: Target suffers 5 MW and gains a Fire token."
       }
     },
     {
@@ -1565,7 +1565,7 @@
       cv: 8,
       effect: "Range: -<br><br>Effect: Target suffers 4 Mortal Wounds.<br><br>Critical Manifestation: Target suffers 6 Mortal Wounds.",
       wr: {
-        effect: "Range: -<br><br>Effect: Target suffers 4 Mortal Wounds.<br><br>Critical Conjuring: Target suffers 6 Mortal Wounds."
+        effect: "Range: -<br><br>Effect: Target suffers 4 Mortal Wounds.<br><br>Critical Channeling: Target suffers 6 Mortal Wounds."
       }
     },
     {
@@ -1576,7 +1576,7 @@
       cv: 7,
       effect: "Range: 16\"<br><br>Effect: Target suffers D3 Mortal Wounds; roll a D12 - on 11 or 12, push the target D6\" directly away from the Psyker and it is knocked Prone (loses 1 AP next Activation).<br><br>Critical Manifestation: Same as above, but Target suffers D3+2 Mortal Wounds before the push/Prone check.",
       wr: {
-        effect: "Range: 16\"<br><br>Effect: Target suffers D3 Mortal Wounds; roll a D12 - on 11 or 12, push the target D6\" directly away from the Warlock and it is knocked Prone (loses 1 AP next Activation).<br><br>Critical Conjuring: Same as above, but Target suffers D3+2 Mortal Wounds before the push/Prone check."
+        effect: "Range: 16\"<br><br>Effect: Target suffers D3 Mortal Wounds; roll a D12 - on 11 or 12, push the target D6\" directly away from the Warlock and it is knocked Prone (loses 1 AP next Activation).<br><br>Critical Channeling: Same as above, but Target suffers D3+2 Mortal Wounds before the push/Prone check."
       }
     },
     {
@@ -1587,7 +1587,7 @@
       cv: 9,
       effect: "Range: 12\", 3\" Area of Effect<br><br>Effect: All models inside AoE must roll 7+ on a D12 or be dragged D3\" toward the center and suffer D3 Mortal Wounds.<br><br>Critical Manifestation: Same as above, but Fighters dragged suffer D3+2 Mortal Wounds instead.",
       wr: {
-        effect: "Range: 12\", 3\" Area of Effect<br><br>Effect: All models inside AoE must roll 7+ on a D12 or be dragged D3\" toward the center and suffer D3 Mortal Wounds.<br><br>Critical Conjuring: Same as above, but Fighters dragged suffer D3+2 Mortal Wounds instead."
+        effect: "Range: 12\", 3\" Area of Effect<br><br>Effect: All models inside AoE must roll 7+ on a D12 or be dragged D3\" toward the center and suffer D3 Mortal Wounds.<br><br>Critical Channeling: Same as above, but Fighters dragged suffer D3+2 Mortal Wounds instead."
       }
     },
     {
@@ -1598,7 +1598,7 @@
       cv: 7,
       effect: "Range: 12\"<br><br>Effect: Until end of Turn, the target's Shooting attacks suffer Weaken (2); if already Engaged, its Close Combat attacks instead suffer Weaken (1).<br><br>Critical Manifestation: Until end of Turn, the target's Shooting and Close Combat attacks both suffer Weaken (2).",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Target suffers -3 to Shoot until end of Turn; if already Engaged, instead suffers -2 to Fight.<br><br>Critical Conjuring: Target suffers -4 to Shoot, -3 to Fight (both apply) until end of Turn."
+        effect: "Range: 12\"<br><br>Effect: Target suffers -3 to Shoot until end of Turn; if already Engaged, instead suffers -2 to Fight.<br><br>Critical Channeling: Target suffers -4 to Shoot, -3 to Fight (both apply) until end of Turn."
       }
     },
     {
@@ -1609,7 +1609,7 @@
       cv: 7,
       effect: "Range: 12\"<br><br>Effect: Target must reroll all successful attack rolls on its next Activation.<br><br>Critical Manifestation: In addition to the above, target also cannot Charge until the start of next Turn.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Target must reroll all successful attack rolls on its next Activation.<br><br>Critical Conjuring: In addition to the above, target also cannot Charge until the start of next Turn."
+        effect: "Range: 12\"<br><br>Effect: Target must reroll all successful attack rolls on its next Activation.<br><br>Critical Channeling: In addition to the above, target also cannot Charge until the start of next Turn."
       }
     },
     {
@@ -1621,7 +1621,7 @@
       effect: "Range: 3\" radius circle centered on the Psyker<br><br>Effect: Until end of Turn, Friendly Fighters inside gain +2 DEF (max 5+) and cannot be Charged.<br><br>Critical Manifestation: In addition to the above, the Circle remains until the start of the Psyker's next Activation.",
       wr: {
         name: "CIRCLE OF WARDING",
-        effect: "Range: 3\" radius circle centered on the Warlock<br><br>Effect: Until end of Turn, Friendly Fighters inside gain +2 DEF (max 5+) and cannot be Charged.<br><br>Critical Conjuring: In addition to the above, the Circle remains until the start of the Warlock's next Activation."
+        effect: "Range: 3\" radius circle centered on the Warlock<br><br>Effect: Until end of Turn, Friendly Fighters inside gain +2 DEF (max 5+) and cannot be Charged.<br><br>Critical Channeling: In addition to the above, the Circle remains until the start of the Warlock's next Activation."
       }
     },
     {
@@ -1632,7 +1632,7 @@
       cv: 6,
       effect: "Range: 12\"<br><br>Effect: Restore 3 HP to a Friendly Fighter.<br><br>Critical Manifestation: Restore 5 HP and remove one Poison/Burning token.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Restore 3 HP to a Friendly Fighter.<br><br>Critical Conjuring: Restore 5 HP and remove one Poison/Fire token."
+        effect: "Range: 12\"<br><br>Effect: Restore 3 HP to a Friendly Fighter.<br><br>Critical Channeling: Restore 5 HP and remove one Poison/Fire token."
       }
     },
     {
@@ -1643,7 +1643,7 @@
       cv: 7,
       effect: "Range: 6\"<br><br>Effect: Target gains +2 DEF (max 5+) until the start of next Turn.<br><br>Critical Manifestation: In addition to the above, Target also ignores the first 2 Damage it suffers the next time an attack causes Damage to it.",
       wr: {
-        effect: "Range: 6\"<br><br>Effect: Target gains +2 DEF (max 5+) until the start of next Turn.<br><br>Critical Conjuring: In addition to the above, Target also ignores the first 2 Damage it suffers the next time an attack causes Damage to it."
+        effect: "Range: 6\"<br><br>Effect: Target gains +2 DEF (max 5+) until the start of next Turn.<br><br>Critical Channeling: In addition to the above, Target also ignores the first 2 Damage it suffers the next time an attack causes Damage to it."
       }
     },
     {
@@ -1654,7 +1654,7 @@
       cv: 6,
       effect: "Range: Self<br><br>Effect: Until the Psykers next Activation, remove one successful Normal attack die each time the Psyker is attacked.<br><br>Critical Manifestation: In addition to the above, the Psyker may also ignore a second successful attack die once, until its next Activation.",
       wr: {
-        effect: "Range: Self<br><br>Effect: Until the Warlocks next Activation, remove one successful Normal attack die each time the Warlock is attacked.<br><br>Critical Conjuring: In addition to the above, the Warlock may also ignore a second successful attack die once, until its next Activation."
+        effect: "Range: Self<br><br>Effect: Until the Warlocks next Activation, remove one successful Normal attack die each time the Warlock is attacked.<br><br>Critical Channeling: In addition to the above, the Warlock may also ignore a second successful attack die once, until its next Activation."
       }
     },
     {
@@ -1665,7 +1665,7 @@
       cv: 8,
       effect: "Range: 12\"<br><br>Effect: A Friendly Fighter gains +1 ATK and its Close Combat weapons gain Crits on 9+ until end of Turn.<br><br>Critical Manifestation: Same as above, but affects two Friendly Fighters within 12\" instead of one.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: A Friendly Fighter gains +1 ATK and its Close Combat weapons gain Crits on 9+ until end of Turn.<br><br>Critical Conjuring: Same as above, but affects two Friendly Fighters within 12\" instead of one."
+        effect: "Range: 12\"<br><br>Effect: A Friendly Fighter gains +1 ATK and its Close Combat weapons gain Crits on 9+ until end of Turn.<br><br>Critical Channeling: Same as above, but affects two Friendly Fighters within 12\" instead of one."
       }
     },
     {
@@ -1676,7 +1676,7 @@
       cv: 7,
       effect: "Range: Self or Friendly Fighter within 6\"<br><br>Effect: Target becomes Hidden, unlocked from combat (if applicable), and the controlling player may place it up to 3\" away from its current position, and not within 1\" of an Enemy Fighter.<br><br>Critical Manifestation: Same as above, but the Target is placed up to 6\" away instead of 3\"",
       wr: {
-        effect: "Range: Self or Friendly Fighter within 6\"<br><br>Effect: Target becomes Hidden, unlocked from combat (if applicable), and the controlling player may place it up to 3\" away from its current position, and not within 1\" of an Enemy Fighter.<br><br>Critical Conjuring: Same as above, but the Target is placed up to 6\" away instead of 3\""
+        effect: "Range: Self or Friendly Fighter within 6\"<br><br>Effect: Target becomes Hidden, unlocked from combat (if applicable), and the controlling player may place it up to 3\" away from its current position, and not within 1\" of an Enemy Fighter.<br><br>Critical Channeling: Same as above, but the Target is placed up to 6\" away instead of 3\""
       }
     },
     {
@@ -1687,7 +1687,7 @@
       cv: 8,
       effect: "Range: 12\"<br><br>Effect: Target must roll equal to or below its AP × 2 on a D12, or it cannot Charge or Move closer to Fighters in the Psyker's Team this Turn.<br><br>Critical Manifestation: Same as above, but the target must instead roll equal to or below its AP on a D12.",
       wr: {
-        effect: "Range: 12\"<br><br>Effect: Target must roll equal to or below its AP × 2 on a D12, or it cannot Charge or Move closer to Fighters in the Warlock's Warband this Turn.<br><br>Critical Conjuring: Same as above, but the target must instead roll equal to or below its AP on a D12."
+        effect: "Range: 12\"<br><br>Effect: Target must roll equal to or below its AP × 2 on a D12, or it cannot Charge or Move closer to Fighters in the Warlock's Warband this Turn.<br><br>Critical Channeling: Same as above, but the target must instead roll equal to or below its AP on a D12."
       }
     },
     {
@@ -1698,7 +1698,7 @@
       cv: 7,
       effect: "Range: 8\"<br><br>Effect: Target suffers 3 Mortal Wounds; the Psyker regains the same (to a maximum of its starting HP).<br><br>Critical Manifestation: Target suffers 5 Mortal Wounds; the Psyker regains the same.",
       wr: {
-        effect: "Range: 8\"<br><br>Effect: Target suffers 3 Mortal Wounds; the Warlock regains the same (to a maximum of its starting HP).<br><br>Critical Conjuring: Target suffers 5 Mortal Wounds; the Warlock regains the same."
+        effect: "Range: 8\"<br><br>Effect: Target suffers 3 Mortal Wounds; the Warlock regains the same (to a maximum of its starting HP).<br><br>Critical Channeling: Target suffers 5 Mortal Wounds; the Warlock regains the same."
       }
     },
     {
@@ -1709,7 +1709,7 @@
       cv: 8,
       effect: "Range: Self<br><br>Effect: Until the Psykers next Activation, the Psyker gains +1 DEF; attacks made by enemies within 3\" suffer Weaken (1).<br><br>Critical Manifestation: Same as above, but the Psyker gains +2 DEF instead; attacks made by enemies within 3\" still suffer Weaken (1).",
       wr: {
-        effect: "Range: Self<br><br>Effect: Until the Warlocks next Activation, the Warlock gains +1 DEF and Weaken (1).<br><br>Critical Conjuring: Same as above, but the Warlock gains +2 DEF instead (and still gains Weaken (1))."
+        effect: "Range: Self<br><br>Effect: Until the Warlocks next Activation, the Warlock gains +1 DEF and Weaken (1).<br><br>Critical Channeling: Same as above, but the Warlock gains +2 DEF instead (and still gains Weaken (1))."
       }
     },
     {
@@ -1720,7 +1720,7 @@
       cv: 7,
       effect: "Range: Self<br><br>Effect: The Psyker may move through models and terrain as if they were not there, but cannot end movement within solid objects or within 1\" of Enemy Fighters (unless using a Charge).<br><br>Critical Manifestation: The Psyker also gains +2 DEF until the start of next Turn.",
       wr: {
-        effect: "Range: Self<br><br>Effect: The Warlock may move through models and terrain as if they were not there, but cannot end movement within solid objects or within 1\" of Enemy Fighters (unless using a Charge).<br><br>Critical Conjuring: The Warlock also gains +2 DEF until the start of next Turn."
+        effect: "Range: Self<br><br>Effect: The Warlock may move through models and terrain as if they were not there, but cannot end movement within solid objects or within 1\" of Enemy Fighters (unless using a Charge).<br><br>Critical Channeling: The Warlock also gains +2 DEF until the start of next Turn."
       }
     }
   ];
@@ -2047,10 +2047,10 @@
       name: "Psychic Familiar",
       category: "Utility",
       points: 4,
-      effect: "Psyker Only. Increase the Psykers Warp Dice Pool by 1.",
+      effect: "Psyker Only. This Psyker may roll 1 extra Warp Dice when Manifesting or Denying.",
       wr: {
         name: "Sorcerous Familiar",
-        effect: "Warlock Only. This Warlock may roll 1 extra Aether Dice when Conjuring or Denying."
+        effect: "Warlock Only. This Warlock may roll 1 extra Aether Dice when Channeling or Denying."
       }
     },
     {
@@ -2060,7 +2060,7 @@
       points: 5,
       effect: "Psyker Only. Choose one of this Fighters Close Combat Weapons. For each Close Combat action this Psyker makes, if it rolls one or more Crits, add +1 to the Psykers Manifest Rolls for the rest of the game.",
       wr: {
-        effect: "Warlock Only. Choose one of this Fighters Close Combat Weapons. For each Close Combat action this Warlock makes, if it rolls one or more Crits, add +1 to the Warlocks Conjuring Results for the rest of the game."
+        effect: "Warlock Only. Choose one of this Fighters Close Combat Weapons. For each Close Combat action this Warlock makes, if it rolls one or more Crits, add +1 to the Warlocks Channeling Results for the rest of the game."
       }
     },
     {
@@ -2070,7 +2070,7 @@
       points: 6,
       effect: "Psyker Only. 0 AP: Once per game, if the Psyker fails a Manifestation Action, you can choose to change it into a successful normal Manifestation, counting it as having just met the MV for Deny purposes.",
       wr: {
-        effect: "Warlock Only. 0 AP: Once per game, if the Warlock fails a Conjuring Action, you can choose to change it into a successful normal Conjuring, counting it as having just met the CV for Deny purposes."
+        effect: "Warlock Only. 0 AP: Once per game, if the Warlock fails a Channeling Action, you can choose to change it into a successful normal Channeling, counting it as having just met the CV for Deny purposes."
       }
     }
   ];
