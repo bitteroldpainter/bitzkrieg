@@ -2421,6 +2421,37 @@
     for (var i = 0; i < arr.length; i++) { var r = forGame(arr[i], game); if (r) res.push(r); }
     return res;
   }
+  // ARCHETYPES: quick-start statlines for the Fighter Forge dropdown.
+  // Stats only (plus an optional suggested ability); everything stays editable.
+  var ARCHETYPES = [
+    { id:"human-soldier", name:"Human Soldier", games:["mortalis"], stats:{move:6,def:8,ap:2,hp:7,atk:3,fight:8,shoot:6} },
+    { id:"ganger", name:"Ganger", games:["mortalis"], stats:{move:6,def:10,ap:2,hp:6,atk:3,fight:7,shoot:8} },
+    { id:"mutant", name:"Mutant", games:["mortalis"], stats:{move:6,def:9,ap:2,hp:9,atk:4,fight:7,shoot:9}, ability:"scarred" },
+    { id:"cyborg", name:"Cyborg", games:["mortalis"], stats:{move:5,def:7,ap:2,hp:10,atk:3,fight:8,shoot:7} },
+    { id:"transhuman-warrior", name:"Transhuman Warrior", games:["mortalis"], stats:{move:6,def:5,ap:3,hp:14,atk:3,fight:5,shoot:5} },
+    { id:"dwarf-prospector", name:"Dwarf Prospector", games:["mortalis"], stats:{move:5,def:7,ap:2,hp:9,atk:3,fight:7,shoot:7} },
+    { id:"orc-raider", name:"Orc Raider", games:["mortalis"], stats:{move:6,def:9,ap:2,hp:11,atk:4,fight:6,shoot:9} },
+    { id:"xenos-raider", name:"Xenos Raider", games:["mortalis"], stats:{move:7,def:9,ap:2,hp:7,atk:4,fight:6,shoot:6} },
+    { id:"undying-android", name:"Undying Android", games:["mortalis"], stats:{move:5,def:7,ap:2,hp:9,atk:3,fight:8,shoot:6}, ability:"reanimation" },
+    { id:"xenos-small-bug", name:"Xenos Small Bug", games:["mortalis"], stats:{move:7,def:10,ap:2,hp:5,atk:4,fight:6,shoot:11}, ability:"instinctive" },
+    { id:"xenos-large-bug", name:"Xenos Large Bug", games:["mortalis"], stats:{move:7,def:7,ap:2,hp:18,atk:5,fight:5,shoot:11}, ability:"terrifying" },
+    { id:"beast", name:"Beast", games:["mortalis"], stats:{move:8,def:10,ap:2,hp:8,atk:4,fight:6,shoot:11}, ability:"instinctive" },
+    { id:"abomination", name:"Abomination", games:["mortalis"], stats:{move:6,def:7,ap:2,hp:22,atk:5,fight:6,shoot:11}, ability:"terrifying" },
+    { id:"human", name:"Human", games:["wr"], stats:{move:6,def:8,ap:2,hp:7,atk:3,fight:7,shoot:7} },
+    { id:"cultist", name:"Cultist", games:["wr"], stats:{move:6,def:10,ap:2,hp:6,atk:3,fight:8,shoot:9}, ability:"zealot" },
+    { id:"elf", name:"Elf", games:["wr"], stats:{move:7,def:9,ap:2,hp:7,atk:3,fight:6,shoot:6} },
+    { id:"dwarf", name:"Dwarf", games:["wr"], stats:{move:5,def:7,ap:2,hp:9,atk:3,fight:6,shoot:8} },
+    { id:"goblin", name:"Goblin", games:["wr"], stats:{move:6,def:10,ap:2,hp:5,atk:3,fight:8,shoot:8}, ability:"expendable" },
+    { id:"orc", name:"Orc", games:["wr"], stats:{move:6,def:8,ap:2,hp:10,atk:4,fight:6,shoot:9} },
+    { id:"ogre", name:"Ogre", games:["wr"], stats:{move:6,def:8,ap:2,hp:18,atk:5,fight:6,shoot:9} },
+    { id:"beastman", name:"Beastman", games:["wr"], stats:{move:7,def:9,ap:2,hp:9,atk:4,fight:6,shoot:10} },
+    { id:"ratman", name:"Ratman", games:["wr"], stats:{move:7,def:10,ap:2,hp:6,atk:3,fight:7,shoot:8}, ability:"fast" },
+    { id:"undead", name:"Undead", games:["wr"], stats:{move:5,def:9,ap:2,hp:8,atk:3,fight:8,shoot:10}, ability:"resilient" },
+    { id:"vampire", name:"Vampire", games:["wr"], stats:{move:7,def:7,ap:3,hp:14,atk:5,fight:5,shoot:9}, ability:"regenerate" },
+    { id:"divine-warrior", name:"Divine Warrior", games:["wr"], stats:{move:6,def:5,ap:3,hp:14,atk:4,fight:6,shoot:7} },
+    { id:"dark-knight", name:"Dark Knight", games:["wr"], stats:{move:6,def:6,ap:3,hp:14,atk:4,fight:5,shoot:9}, ability:"terrifying" },
+    { id:"monster", name:"Monster", games:["wr"], stats:{move:7,def:8,ap:2,hp:24,atk:5,fight:6,shoot:11}, ability:"terrifying" }
+  ];
   var chosen = pickGame();
   var B28 = {
     GAMES: GAMES,
@@ -2434,7 +2465,7 @@
     lists: function (game) {
       game = game || B28.gameKey;
       var o = { STAT_CONFIG: JSON.parse(JSON.stringify(STAT_CONFIG)) };
-      ["CC_WEAPONS","RANGED_WEAPONS","FIGHTER_ABILITIES","LEADER_ABILITIES","SPELLS","EQUIPMENT"].forEach(function (n) { o[n] = list(eval(n), game); });
+      ["CC_WEAPONS","RANGED_WEAPONS","FIGHTER_ABILITIES","LEADER_ABILITIES","SPELLS","EQUIPMENT","ARCHETYPES"].forEach(function (n) { o[n] = list(eval(n), game); });
       o.RANGED_CATEGORIES = JSON.parse(JSON.stringify(GAMES[game].RANGED_CATEGORIES));
       o.FEATS = FEATS.map(function (c) { return { category: c.category, feats: list(c.feats, game) }; });
       return o;

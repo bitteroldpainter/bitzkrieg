@@ -446,6 +446,14 @@ html.game-mortalis .cc-portrait-img{
 html.game-mortalis .cc-name, html.game-mortalis .cc-title, html.game-mortalis .card h2{
   padding-left: 6px;
 }
+
+/* Archetype quick-start dropdown */
+.archetype-row{margin:0 0 0.75rem}
+.archetype-label{font-size:0.75rem;text-transform:uppercase;color:#9aa1a8;margin-bottom:0.15rem}
+.archetype-select{width:100%;padding:0.4rem 0.6rem;border-radius:8px;border:1px solid #2a2d31;background:#141619;color:#e5e7eb;font:inherit}
+html.game-mortalis .archetype-select{border-color:#ff9f1c}
+html.game-wr .archetype-select{border-color:#59A199}
+.archetype-note{font-size:0.72rem;color:#9ca3af;margin-top:0.25rem}
 </style>
   <style>/* ===== WRATH & RUIN skin ===== */
 html.game-wr *{
@@ -1284,6 +1292,8 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
         equipment: [],
         isWarlock: false,
         isMasterWarlock: false,
+        archetype: "",
+        archetypeAbility: "",
         points: {
           base: 16,
           stats: 0,
@@ -2047,6 +2057,69 @@ window.copyFighterText = function () {
         return text;
       }
 
+      // ARCHETYPES: fill in a starting statline (+ optional suggested ability)
+      function applyArchetype (id) {
+        var ARCH = (B28_LISTS.ARCHETYPES || []), arch = null, i, k;
+        for (i = 0; i < ARCH.length; i++) if (ARCH[i].id === id) { arch = ARCH[i]; break; }
+
+        // Ask before overwriting a statline the player has already changed
+        var edited = false;
+        var prev = null;
+        for (i = 0; i < ARCH.length; i++) if (ARCH[i].id === fighter.archetype) { prev = ARCH[i]; break; }
+        for (i = 0; i < STAT_CONFIG.length; i++) {
+          k = STAT_CONFIG[i].key;
+          var expected = prev ? prev.stats[k] : STAT_CONFIG[i].base;
+          if (fighter.stats[k] !== expected) { edited = true; break; }
+        }
+        if (edited && !confirm("Replace your current stats with the " + (arch ? arch.name : "Blank") + " statline?")) {
+          var sel = document.getElementById("archetype-select");
+          if (sel) sel.value = fighter.archetype || "";
+          return;
+        }
+
+        // Stats
+        for (i = 0; i < STAT_CONFIG.length; i++) {
+          k = STAT_CONFIG[i].key;
+          fighter.stats[k] = (arch && arch.stats[k] != null) ? arch.stats[k] : STAT_CONFIG[i].base;
+        }
+
+        // Drop the ability the previous archetype added (if the player kept it)
+        if (fighter.archetypeAbility) {
+          for (i = fighter.abilities.length - 1; i >= 0; i--) {
+            if (fighter.abilities[i].id === fighter.archetypeAbility) { fighter.abilities.splice(i, 1); break; }
+          }
+        }
+        fighter.archetypeAbility = "";
+
+        // Add the suggested ability (unless already taken or not allowed)
+        if (arch && arch.ability) {
+          var has = false;
+          for (i = 0; i < fighter.abilities.length; i++) if (fighter.abilities[i].id === arch.ability) has = true;
+          var found = null;
+          for (i = 0; i < FIGHTER_ABILITIES.length; i++) if (FIGHTER_ABILITIES[i].id === arch.ability) { found = FIGHTER_ABILITIES[i]; break; }
+          if (found && !has && !abilityConflictMessage(found.id, fighter.abilities)) {
+            fighter.abilities.push({
+              id: found.id, name: found.name, points: (found.points || 0),
+              profile: found.profile, effect: found.effect,
+              dynamicType: found.dynamicType, dynamicFactor: found.dynamicFactor, dynamicMin: found.dynamicMin,
+              cv: found.cv, category: found.category
+            });
+            fighter.archetypeAbility = found.id;
+          }
+        }
+
+        fighter.archetype = arch ? arch.id : "";
+
+        initStats();
+        initSimplePanel("section-abilities", "Fighter Abilities", FIGHTER_ABILITIES, "abilities", false, null);
+        recalcStatCost();
+        recalcWarlockCost();
+        recalcAbilityPoints();
+        refreshTotal();
+        updateSummary();
+        try { autosaveSoon(); } catch (e) {}
+      }
+
                  // INIT STATS SECTION (with Psyker toggles + floating Total Points)
       function initStats () {
         var container = document.getElementById("section-stats");
@@ -2068,6 +2141,20 @@ window.copyFighterText = function () {
         html += '<div style="margin-bottom:0.65rem; margin-top:0.15rem;">';
         html += '  <div style="font-size:0.75rem; text-transform:uppercase; color:#9aa1a8; margin-bottom:0.15rem;">Fighter Name</div>';
         html += '  <input id="fighter-name-input" type="text" placeholder="Enter name..." style="width:100%; padding:0.4rem 0.6rem; border-radius:8px; border:1px solid #2a2d31; background:#141619; color:#e5e7eb;">';
+        html += '</div>';
+
+        // Archetype quick-start
+        var ARCH = (B28_LISTS.ARCHETYPES || []);
+        html += '<div class="archetype-row">';
+        html += '  <div class="archetype-label">Archetype</div>';
+        html += '  <select id="archetype-select" class="archetype-select">';
+        html += '    <option value="">Blank (base stats)</option>';
+        for (i = 0; i < ARCH.length; i++) {
+          var aSel = (fighter.archetype === ARCH[i].id) ? ' selected' : '';
+          html += '    <option value="' + ARCH[i].id + '"' + aSel + '>' + ARCH[i].name + '</option>';
+        }
+        html += '  </select>';
+        html += '  <div class="archetype-note">Sets a starting statline (and a suggested ability). Everything stays editable.</div>';
         html += '</div>';
 
 // 🔹 Floating Total Points pill in the top-right of this card
@@ -2108,6 +2195,12 @@ window.copyFighterText = function () {
 
         html += '</div>'; // end .card
         container.innerHTML = html;
+
+        // --- Archetype dropdown ---
+        var archSel = document.getElementById("archetype-select");
+        if (archSel) archSel.addEventListener("change", function () {
+          applyArchetype(archSel.value);
+        });
 
         // --- Stat pill handlers ---
         var pills = container.getElementsByClassName("stat-pill");
@@ -3203,6 +3296,8 @@ var upgToggles = container.getElementsByClassName("upgrade-toggle");
         fighter.name = imported.name || "";
         fighter.isWarlock = !!imported.isWarlock;
         fighter.isMasterWarlock = !!imported.isMasterWarlock;
+        fighter.archetype = (typeof imported.archetype === "string") ? imported.archetype : "";
+        fighter.archetypeAbility = (typeof imported.archetypeAbility === "string") ? imported.archetypeAbility : "";
 
         // Portrait (optional)
         fighter.portraitDataUrl = (typeof imported.portraitDataUrl === "string") ? imported.portraitDataUrl : (fighter.portraitDataUrl || "");
