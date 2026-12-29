@@ -1293,7 +1293,7 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
         isWarlock: false,
         isMasterWarlock: false,
         archetype: "",
-        archetypeAbility: "",
+        archetypeAbilities: [],
         points: {
           base: 16,
           stats: 0,
@@ -2083,20 +2083,19 @@ window.copyFighterText = function () {
           fighter.stats[k] = (arch && arch.stats[k] != null) ? arch.stats[k] : STAT_CONFIG[i].base;
         }
 
-        // Drop the ability the previous archetype added (if the player kept it)
-        if (fighter.archetypeAbility) {
-          for (i = fighter.abilities.length - 1; i >= 0; i--) {
-            if (fighter.abilities[i].id === fighter.archetypeAbility) { fighter.abilities.splice(i, 1); break; }
-          }
+        // Drop the abilities the previous archetype added (if the player kept them)
+        var prevAdded = fighter.archetypeAbilities || [];
+        for (i = fighter.abilities.length - 1; i >= 0; i--) {
+          if (prevAdded.indexOf(fighter.abilities[i].id) !== -1) fighter.abilities.splice(i, 1);
         }
-        fighter.archetypeAbility = "";
+        fighter.archetypeAbilities = [];
 
-        // Add the suggested ability (unless already taken or not allowed)
-        if (arch && arch.ability) {
-          var has = false;
-          for (i = 0; i < fighter.abilities.length; i++) if (fighter.abilities[i].id === arch.ability) has = true;
-          var found = null;
-          for (i = 0; i < FIGHTER_ABILITIES.length; i++) if (FIGHTER_ABILITIES[i].id === arch.ability) { found = FIGHTER_ABILITIES[i]; break; }
+        // Add the suggested abilities (unless already taken or not allowed)
+        var want = (arch && arch.abilities) ? arch.abilities : [];
+        for (var w = 0; w < want.length; w++) {
+          var has = false, found = null;
+          for (i = 0; i < fighter.abilities.length; i++) if (fighter.abilities[i].id === want[w]) has = true;
+          for (i = 0; i < FIGHTER_ABILITIES.length; i++) if (FIGHTER_ABILITIES[i].id === want[w]) { found = FIGHTER_ABILITIES[i]; break; }
           if (found && !has && !abilityConflictMessage(found.id, fighter.abilities)) {
             fighter.abilities.push({
               id: found.id, name: found.name, points: (found.points || 0),
@@ -2104,7 +2103,7 @@ window.copyFighterText = function () {
               dynamicType: found.dynamicType, dynamicFactor: found.dynamicFactor, dynamicMin: found.dynamicMin,
               cv: found.cv, category: found.category
             });
-            fighter.archetypeAbility = found.id;
+            fighter.archetypeAbilities.push(found.id);
           }
         }
 
@@ -2154,7 +2153,7 @@ window.copyFighterText = function () {
           html += '    <option value="' + ARCH[i].id + '"' + aSel + '>' + ARCH[i].name + '</option>';
         }
         html += '  </select>';
-        html += '  <div class="archetype-note">Sets a starting statline (and a suggested ability). Everything stays editable.</div>';
+        html += '  <div class="archetype-note">Sets a starting statline (and suggested abilities). Everything stays editable.</div>';
         html += '</div>';
 
 // 🔹 Floating Total Points pill in the top-right of this card
@@ -3297,7 +3296,8 @@ var upgToggles = container.getElementsByClassName("upgrade-toggle");
         fighter.isWarlock = !!imported.isWarlock;
         fighter.isMasterWarlock = !!imported.isMasterWarlock;
         fighter.archetype = (typeof imported.archetype === "string") ? imported.archetype : "";
-        fighter.archetypeAbility = (typeof imported.archetypeAbility === "string") ? imported.archetypeAbility : "";
+        fighter.archetypeAbilities = Array.isArray(imported.archetypeAbilities) ? imported.archetypeAbilities.slice()
+          : ((typeof imported.archetypeAbility === "string" && imported.archetypeAbility) ? [imported.archetypeAbility] : []);
 
         // Portrait (optional)
         fighter.portraitDataUrl = (typeof imported.portraitDataUrl === "string") ? imported.portraitDataUrl : (fighter.portraitDataUrl || "");
