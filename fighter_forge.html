@@ -2921,7 +2921,7 @@
           if (typeof recalcAbilityPoints === "function") recalcAbilityPoints();
         }
 
-        // ABILITY / SPELL / EQUIPMENT COST
+        // ABILITY / POWER / EQUIPMENT COST
         function recalcAbilityPoints() {
           var i,
             sumA = 0,
@@ -3813,7 +3813,7 @@
             false,
             2,
           );
-          initSimplePanel("section-spells", "Spells", SPELLS, "spells", true, null);
+          initSimplePanel("section-spells", B28.T.powers, SPELLS, "spells", true, null);
           initSimplePanel("section-equipment", "Equipment", EQUIPMENT, "equipment", false, null);
 
           refreshTotal();
@@ -6141,7 +6141,7 @@
 
     <script>
       (function () {
-        // --- MV label for Psychic Powers / Spells ---
+        // --- MV/CV label for Powers ---
         function spellMetaLabel(spellObj) {
           var mv = null;
           if (spellObj) {

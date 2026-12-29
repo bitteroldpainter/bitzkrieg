@@ -117,10 +117,10 @@
         gameName: "Wrath & Ruin",
         psyker: "Warlock",
         psykers: "Warlocks",
-        masterPsyker: "Master Warlock",
-        masterPsykers: "Master Warlocks",
-        powers: "Spells",
-        powersShort: "Spells",
+        masterPsyker: "Arch Warlock",
+        masterPsykers: "Arch Warlocks",
+        powers: "Powers",
+        powersShort: "Powers",
         cv: "CV",
         cvSuffix: "",
         critLabel: "Critical Channeling",
@@ -1101,7 +1101,7 @@
       points: 5,
       effect: "This Fighter cannot be targeted by Psychic Powers and cannot be a Psyker. Psykers (friend or foe) within 6\" cannot use Psychic Powers.",
       wr: {
-        effect: "This Fighter cannot be targeted by Spells and cannot be a Warlock. Warlocks (friend or foe) within 6\" cannot use Spells."
+        effect: "This Fighter cannot be targeted by Powers and cannot be a Warlock. Warlocks (friend or foe) within 6\" cannot use Powers."
       }
     },
     {
@@ -1820,7 +1820,7 @@
       id: "forceField",
       name: "Force Field",
       category: "Defensive",
-      points: 5,
+      points: 8,
       effect: "User gains a 9+ Aegis save.",
       wr: {
         name: "Arcane Shield"
@@ -1840,7 +1840,7 @@
       id: "mastercraftedForcefield",
       name: "Mastercrafted Force Field (+)",
       category: "Defensive",
-      points: 8,
+      points: 12,
       effect: "User gains a 7+ Aegis save.",
       wr: {
         name: "Rare Arcane Shield (+)"

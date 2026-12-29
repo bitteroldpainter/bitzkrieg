@@ -1430,8 +1430,8 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
       const appName = detectGameApp(entry.data);
 
       const role =
-        f.isMasterWarlock ? "Master Warlock" :
-        (f.isWarlock ? "Warlock" : "Fighter");
+        f.isMasterWarlock ? B28.T.masterPsyker :
+        (f.isWarlock ? B28.T.psyker : "Fighter");
 
       const stats = f.stats || {};
       const statKVs = [
@@ -1485,7 +1485,7 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
               ${listItems(f.rangedWeapons, "Ranged Weapons", weaponItem)}
               ${listItems(f.abilities, "Abilities", simpleItem)}
               ${listItems(f.leaderAbilities, "Leader Abilities", simpleItem)}
-              ${listItems(f.spells, "Spells", simpleItem)}
+              ${listItems(f.spells, B28.T.powers, simpleItem)}
               ${listItems(f.equipment, "Equipment", simpleItem)}
 
               <div class="section">
