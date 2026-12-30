@@ -607,7 +607,7 @@
       id: "handFlamer",
       name: "Hand Flamer",
       points: 5,
-      profile: "ATK 4, Hit User+2, DMG 2/3, Rng 4\", Boost (2) Cover, Burst (1\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 2/3, Rng 6\", Boost (2) Cover, Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
@@ -659,7 +659,7 @@
       id: "warpflamePistol",
       name: "Warpflame Pistol",
       points: 6,
-      profile: "ATK 4, Hit User+2, DMG 2/3, Rng 4\", Boost (2) Cover, Piercing Crits (-2), Burst (1\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 2/3, Rng 6\", Boost (2) Cover, Piercing Crits (-2), Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
@@ -808,7 +808,7 @@
       id: "flamer",
       name: "Flamer",
       points: 8,
-      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\", Boost (2) Cover, Burst (1\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 10\", Boost (2) Cover, Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
@@ -891,7 +891,7 @@
       id: "warpflamer",
       name: "Warpflamer",
       points: 10,
-      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 8\", Boost (2) Cover, Piercing (-2), Burst (1\"), Fire",
+      profile: "ATK 4, Hit User+2, DMG 4/4, Rng 10\", Boost (2) Cover, Piercing (-2), Burst (1\"), Fire",
       games: ["mortalis"]
     },
     {
@@ -943,7 +943,7 @@
       id: "heavyFlamer",
       name: "Heavy Flamer",
       points: 11,
-      profile: "ATK 4, Hit User+2, DMG 4/5, Rng 8\", Boost (2) Cover, Burst (2\"), Fire (2), Heavy (Dash)",
+      profile: "ATK 4, Hit User+2, DMG 4/5, Rng 10\", Boost (2) Cover, Burst (2\"), Fire (2), Heavy (Dash)",
       games: ["mortalis"]
     },
     {
