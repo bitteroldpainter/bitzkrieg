@@ -6701,7 +6701,6 @@
                       "</div>";
                   } else {
                     var meta = title === B28.T.powers ? spellMetaLabel(x) : (x.points || 0) + " pts";
-                    if (window.isOncePerTeam && window.isOncePerTeam(x)) meta += " · 1 per " + B28.T.teamLower;
                     var rulesHtml = renderRulesHtml(main);
                     li.innerHTML =
                       "<b>" +
