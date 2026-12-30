@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Fighter Forge</title>
-    <!-- Shared rules database + game switch (Mortalis / Wrath & Ruin) -->
+    <!-- Shared rules database + game switch (Mortalis / Forsaken) -->
     <script src="data/bitzkrieg_data.js"></script>
     <script src="data/b28_ui.js"></script>
     <script>
@@ -1499,7 +1499,7 @@
         color: #f4e5d7;
         border-color: #9a604f;
       }
-      /* First visit: full-screen "Choose Mortalis or Wrath & Ruin" */
+      /* First visit: full-screen "Choose Mortalis or Forsaken" */
       .b28-welcome {
         position: fixed;
         inset: 0;
@@ -1716,7 +1716,7 @@
       <div class="b28-chooser" role="group" aria-label="Choose your game">
         <span class="b28-chooser-label">Choose your game:</span>
         <button type="button" class="b28-game-btn" data-game="mortalis">Mortalis</button>
-        <button type="button" class="b28-game-btn" data-game="wr">Wrath &amp; Ruin</button>
+        <button type="button" class="b28-game-btn" data-game="wr">Forsaken</button>
       </div>
       <header class="top-bar">
         <div class="top-actions">
@@ -2945,7 +2945,7 @@
               p = Math.round(hp2 * factor2);
               ab.points = p;
             } else if (ab.dynamicType === "apScaled") {
-              // base cost + 6 per AP above 2 (used by Wrath & Ruin's Superhuman Warrior)
+              // base cost + 6 per AP above 2 (not used at the moment)
               var apNow = fighter.stats.ap || 2;
               p = (ab.dynamicFactor || 0) + 6 * Math.max(0, apNow - 2);
               ab.points = p;
@@ -5669,7 +5669,7 @@
       html.game-mortalis .card h2 {
         padding-left: 6px;
       }
-      /* Wrath & Ruin card */
+      /* Forsaken card */
       html.game-wr #generated-card-overlay {
         position: fixed;
         inset: 0;

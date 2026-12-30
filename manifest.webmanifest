@@ -1,8 +1,8 @@
 {
   "id": "./roster.html",
-  "name": "Bitzkrieg 28 Fighter Forge",
+  "name": "Sprueborn Fighter Forge",
   "short_name": "Fighter Forge",
-  "description": "Build fighters, teams and warbands for Bitzkrieg 28 (Mortalis and Wrath & Ruin).",
+  "description": "Build fighters, teams and warbands for Sprueborn (Mortalis and Forsaken).",
   "start_url": "./roster.html?source=app",
   "scope": "./",
   "display": "standalone",

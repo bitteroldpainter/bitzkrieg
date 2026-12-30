@@ -1,8 +1,8 @@
 /* =====================================================================
- * BITZKRIEG 28 — SHARED RULES DATABASE (Mortalis + Wrath & Ruin)
+ * BITZKRIEG 28 — SHARED RULES DATABASE (Mortalis + Forsaken)
  *
  * One record per item. The base fields apply to BOTH games.
- *  - wr: { ... }        fields that are different in Wrath & Ruin (usually name / effect wording)
+ *  - wr: { ... }        fields that are different in Forsaken (usually name / effect wording)
  *  - mortalis: { ... }  fields that are different in Mortalis
  *  - games: ["wr"]      the item only exists in that game (no "games" = both games)
  *
@@ -111,10 +111,10 @@
     },
     wr: {
       key: "wr",
-      name: "Wrath & Ruin",
+      name: "Forsaken",
       tagline: "Dark Fantasy",
       terms: {
-        gameName: "Wrath & Ruin",
+        gameName: "Forsaken",
         psyker: "Warlock",
         psykers: "Warlocks",
         masterPsyker: "Arch Warlock",
@@ -127,9 +127,9 @@
         team: "Warband",
         teamLower: "warband",
         teams: "Warbands",
-        forgeTitle: "Wrath & Ruin — Fighter Forge",
-        rosterTitle: "Wrath & Ruin — Warband Builder",
-        featTitle: "Wrath & Ruin – Feat Sheet Builder"
+        forgeTitle: "Forsaken — Fighter Forge",
+        rosterTitle: "Forsaken — Warband Builder",
+        featTitle: "Forsaken – Feat Sheet Builder"
       },
       assets: {
         texture: "", // Forsaken frame coming; was img/wr/darkrealmstextureparchment.jpg?v=5

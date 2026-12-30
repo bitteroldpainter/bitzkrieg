@@ -6,7 +6,7 @@
 
   // ---- Keep the two games' saved data apart in the browser ----
   // Before the merge, both Forges wrote to the same "mortalis_*" keys. Anything there that
-  // belongs to Wrath & Ruin is moved to the W&R keys (once), so neither game loads the other's data.
+  // belongs to Forsaken is moved to the W&R keys (once), so neither game loads the other's data.
   function get (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function del (k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -288,11 +288,11 @@
     o.className = "b28-welcome";
     o.innerHTML =
       '<div class="b28-welcome-box">' +
-      '<h1>Choose Mortalis or Wrath &amp; Ruin</h1>' +
-      '<p>Both games run on the Bitzkrieg 28 rules. You can switch at any time from the top of the page.</p>' +
+      '<h1>Choose Mortalis or Forsaken</h1>' +
+      '<p>Both games run on the Sprueborn rules. You can switch at any time from the top of the page.</p>' +
       '<div class="b28-welcome-choices">' +
       '<button type="button" class="b28-welcome-choice mortalis" data-game="mortalis">Mortalis<small>Grimdark Future</small></button>' +
-      '<button type="button" class="b28-welcome-choice wr" data-game="wr">Wrath &amp; Ruin<small>Dark Fantasy</small></button>' +
+      '<button type="button" class="b28-welcome-choice wr" data-game="wr">Forsaken<small>Dark Fantasy</small></button>' +
       '</div></div>';
     o.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-game]");
