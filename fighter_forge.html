@@ -6209,22 +6209,19 @@
           return href.replace(/[#?].*$/, "");
         }
         // HP track: interlocking triangles, alternating up and down (like the datacards).
-        // One row of up to 30 HP (more wraps onto a second row); long rows shrink
-        // so the row keeps the same width and the layout doesn't move.
+        // One row of up to 30 HP (more wraps onto a second row); past 20 HP the
+        // triangles shrink so the row keeps the same width and the layout doesn't move.
         function buildHpPips(hp) {
           var n = Math.max(0, Math.min(99, parseInt(hp || 0, 10) || 0));
           var wrap = document.createElement("span");
           wrap.className = "hp-pips";
           var NS = "http://www.w3.org/2000/svg";
-          var PER_ROW = 30, MAX_W = 270, SW = 2;
+          var PER_ROW = 30, MAX_W = 254, SW = 2;
           for (var start = 0; start < n; start += PER_ROW) {
             var count = Math.min(PER_ROW, n - start);
-            // Full size: 24 x 20 triangles, each 16px on from the last, which leaves a small
-            // gap between neighbours (like the datacards). Long rows scale down to MAX_W.
-            var k = Math.min(1, (MAX_W - SW) / ((count - 1) * 16 + 24));
-            var W = 24 * k, H = 20 * k, STEP = 16 * k;
+            var STEP = Math.min(12, (MAX_W - SW) / (count + 1)), W = STEP * 2, H = (STEP * 20) / 12;
             var svg = document.createElementNS(NS, "svg");
-            var vw = Math.round(((count - 1) * STEP + W + SW) * 100) / 100,
+            var vw = Math.round(((count + 1) * STEP + SW) * 100) / 100,
               vh = Math.round((H + SW) * 100) / 100;
             svg.setAttribute("width", vw);
             svg.setAttribute("height", vh);
@@ -6234,8 +6231,8 @@
               var x = i * STEP + SW / 2, y0 = SW / 2, y1 = H + SW / 2;
               var up = (start + i) % 2 === 0;
               var pts = up
-                ? [x, y1, x + W / 2, y0, x + W, y1]
-                : [x, y0, x + W, y0, x + W / 2, y1];
+                ? [x, y1, x + STEP, y0, x + W, y1]
+                : [x, y0, x + W, y0, x + STEP, y1];
               var poly = document.createElementNS(NS, "polygon");
               poly.setAttribute("points", pts.join(" "));
               poly.setAttribute("class", "hp-pip");
