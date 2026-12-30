@@ -522,6 +522,25 @@
         color: #9ca3af;
         margin-top: 0.25rem;
       }
+      /* "1 per team" tag on once-per-team items */
+      .once-tag {
+        display: inline-block;
+        padding: 0.05rem 0.45rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+        vertical-align: middle;
+        background: rgba(255, 159, 28, 0.15);
+        color: #ffb347;
+        border: 1px solid rgba(255, 159, 28, 0.55);
+      }
+      html.game-wr .once-tag {
+        background: rgba(89, 161, 153, 0.15);
+        color: #7cc5bc;
+        border-color: rgba(89, 161, 153, 0.6);
+      }
     </style>
     <style>
       /* ===== WRATH & RUIN skin ===== */
@@ -2042,6 +2061,24 @@
         }
 
         window.getDisplayName = getDisplayName;
+
+        // "1 per team" / "1 per warband" for items only one Fighter in the team may take
+        function isOncePerTeam(item) {
+          if (!item) return false;
+          if (item.oncePerTeam) return true;
+          var lists = [EQUIPMENT, FIGHTER_ABILITIES, LEADER_ABILITIES, CC_WEAPONS, RANGED_WEAPONS];
+          for (var l = 0; l < lists.length; l++)
+            for (var i = 0; i < lists[l].length; i++)
+              if (lists[l][i].id === item.id) return !!lists[l][i].oncePerTeam;
+          return false;
+        }
+        function onceLabel() {
+          return "1 per " + B28.T.teamLower;
+        }
+        function onceTagHtml(item) {
+          return isOncePerTeam(item) ? '<span class="once-tag">' + onceLabel() + "</span>" : "";
+        }
+        window.isOncePerTeam = isOncePerTeam;
         function setDisplayNameOverride(item, newName) {
           if (!item) return;
           var n = (newName != null ? String(newName) : "").trim();
@@ -2173,6 +2210,7 @@
                 var x = arr[i];
                 var main = x.profile || x.effect || "";
                 var meta = title === B28.T.powers ? spellMetaLabel(x) : (x.points || 0) + " pts";
+                if (isOncePerTeam(x)) meta += " · " + onceLabel();
                 html +=
                   "<li style='margin-bottom:0.15rem;'>" +
                   x.name +
@@ -2234,7 +2272,9 @@
               var x = arr[j];
               var main = x.profile || x.effect || "";
               var pts = x.points || 0;
-              lines.push("  - " + x.name + " (" + pts + " pts)" + (main ? " — " + main : ""));
+              lines.push(
+                "  - " + x.name + " (" + pts + " pts" + (isOncePerTeam(x) ? ", " + onceLabel() : "") + ")" + (main ? " — " + main : ""),
+              );
             }
             lines.push("");
           }
@@ -3071,6 +3111,14 @@
               B28.T.masterPsykers +
               " may choose 3 Powers and use 2 per activation.</p>";
           }
+          if (targetArrayName === "equipment") {
+            html +=
+              "<p style='font-size:0.8rem; color:#9ca3af; margin-top:0; margin-bottom:0.5rem;'>Items marked " +
+              '<span class="once-tag">' + onceLabel() + "</span>" +
+              " can only be taken by one Fighter in your " +
+              B28.T.teamLower +
+              ".</p>";
+          }
           if (maxSelect && targetArrayName === "leaderAbilities") {
             html +=
               "<p style='font-size:0.8rem; color:#9ca3af; margin-top:0; margin-bottom:0.5rem;'>You may select up to " +
@@ -3136,7 +3184,9 @@
               "</div>" +
               "  </div>" +
               '  <div class="item-footer">' +
-              "    <div></div>" +
+              "    <div>" +
+              onceTagHtml(it) +
+              "</div>" +
               '    <div class="item-actions"><button class="add-btn">Add</button></div>' +
               "  </div>" +
               "</div>";
@@ -3200,7 +3250,9 @@
                 "</div>" +
                 "  </div>" +
                 '  <div class="item-footer">' +
-                "    <div></div>" +
+                "    <div>" +
+                onceTagHtml(a) +
+                "</div>" +
                 '    <div class="item-actions"><button class="rename-btn">Rename</button><button class="remove-btn">Remove</button></div>' +
                 "  </div>" +
                 "</div>";
@@ -6649,6 +6701,7 @@
                       "</div>";
                   } else {
                     var meta = title === B28.T.powers ? spellMetaLabel(x) : (x.points || 0) + " pts";
+                    if (window.isOncePerTeam && window.isOncePerTeam(x)) meta += " · 1 per " + B28.T.teamLower;
                     var rulesHtml = renderRulesHtml(main);
                     li.innerHTML =
                       "<b>" +

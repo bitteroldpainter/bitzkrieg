@@ -1229,14 +1229,15 @@
     },
     {
       id: "alchemist",
-      name: "Alchemist (+)",
+      name: "Alchemist",
       category: "Offensive",
       points: "3 pts (6 with a Burst weapon)",
       effect: "Damage from Poison/Fire tokens applied by this Fighter’s weapons instead deals D3+1 damage. Costs 6 pts if this Fighter has a weapon with Burst.",
       dynamicType: "burstWeapon",
       dynamicMin: 3,
       dynamicFactor: 6,
-      oldNames: ["Alchemist"]
+      oldNames: ["Alchemist","Alchemist (+)"],
+      oncePerTeam: true
     },
     {
       id: "trenchWarrior",
@@ -1728,13 +1729,15 @@
   var EQUIPMENT = [
     {
       id: "medipackKIT",
-      name: "Medipack Kit (+)",
+      name: "Medipack Kit",
       category: "Utility",
       points: 4,
       effect: "1 AP: Friendly Fighter within 1\" regains 2D3 lost HP. Once per turn only.",
       wr: {
-        name: "Healing Potions (+)"
-      }
+        name: "Healing Potions"
+      },
+      oncePerTeam: true,
+      oldNames: ["Medipack Kit (+)","Healing Potions (+)"]
     },
     {
       id: "scannerAuspex",
@@ -1748,15 +1751,17 @@
     },
     {
       id: "blinkPack",
-      name: "Blink Pack/Personal Teleporter (+)",
+      name: "Blink Pack/Personal Teleporter",
       category: "Mobility",
       points: "+33% Stat cost",
       dynamicType: "percentStats",
       dynamicFactor: 0.3333333333333333,
       effect: "1 AP, once per activation: Place this Fighter anywhere within 12\", ignoring terrain, walls and height, but not within 1\" of Enemy Fighters. May be used while Locked in Combat. Then roll a D12: on a 1, the Fighter suffers D3 MW. Counts as a Move.",
       wr: {
-        name: "Magical Teleport Artifact (+)"
-      }
+        name: "Magical Teleport Artifact"
+      },
+      oncePerTeam: true,
+      oldNames: ["Blink Pack/Personal Teleporter (+)","Magical Teleport Artifact (+)"]
     },
     {
       id: "flightDevice",
@@ -1772,20 +1777,24 @@
     },
     {
       id: "banner",
-      name: "Banner (+)",
+      name: "Banner",
       category: "Utility",
       points: 5,
-      effect: "Friendly Fighters within 3\" gain Reroll (1) on their Close Combat and Shooting attacks."
+      effect: "Friendly Fighters within 3\" gain Reroll (1) on their Close Combat and Shooting attacks.",
+      oncePerTeam: true,
+      oldNames: ["Banner (+)"]
     },
     {
       id: "demolitions",
-      name: "Demolitions (+)",
+      name: "Demolitions",
       category: "Offensive",
       points: 3,
       effect: "Once per game plant an Explosive Device while moving. 1 AP to detonate: ATK 4, Hit 2+, DMG 5/6, Piercing (-2), Burst (2\").",
       wr: {
-        name: "Bomb (+)"
-      }
+        name: "Bomb"
+      },
+      oncePerTeam: true,
+      oldNames: ["Demolitions (+)","Bomb (+)"]
     },
     {
       id: "climbingEquipment",
@@ -1796,13 +1805,15 @@
     },
     {
       id: "holyRelic",
-      name: "Holy Relic (+)",
+      name: "Holy Relic",
       category: "Defensive",
       points: 6,
       effect: "This Fighter may gain Weaken (3) once per game against a Shooting or Close Combat Attack.",
       wr: {
-        name: "Ancient Relic (+)"
-      }
+        name: "Ancient Relic"
+      },
+      oncePerTeam: true,
+      oldNames: ["Holy Relic (+)","Ancient Relic (+)"]
     },
     {
       id: "camoCloak",
@@ -1838,13 +1849,15 @@
     },
     {
       id: "mastercraftedForcefield",
-      name: "Mastercrafted Force Field (+)",
+      name: "Mastercrafted Force Field",
       category: "Defensive",
       points: 12,
       effect: "User gains a 7+ Aegis save.",
       wr: {
-        name: "Rare Arcane Shield (+)"
-      }
+        name: "Rare Arcane Shield"
+      },
+      oncePerTeam: true,
+      oldNames: ["Mastercrafted Force Field (+)","Rare Arcane Shield (+)"]
     },
     {
       id: "suspensorSystem",
@@ -1868,101 +1881,123 @@
     },
     {
       id: "commsEquipment",
-      name: "Comms Equipment (+)",
+      name: "Comms Equipment",
       category: "Utility",
       points: 4,
       effect: "1 AP: Grant a visible friendly Fighter within 9\" +1 AP this turn.",
       wr: {
-        name: "War Horn/Instrument (+)"
-      }
+        name: "War Horn/Instrument"
+      },
+      oncePerTeam: true,
+      oldNames: ["Comms Equipment (+)","War Horn/Instrument (+)"]
     },
     {
       id: "shimmerShield",
-      name: "Shimmershield (+)",
+      name: "Shimmershield",
       category: "Defensive",
       points: 4,
       effect: "User and friendly Fighters within 2\" reduce Piercing of enemy Shooting attacks by 2.",
       wr: {
-        name: "Ring of Protection (+)"
-      }
+        name: "Ring of Protection"
+      },
+      oncePerTeam: true,
+      oldNames: ["Shimmershield (+)","Ring of Protection (+)"]
     },
     {
       id: "breachingRam",
-      name: "Breaching Ram (+)",
+      name: "Breaching Ram",
       category: "Mobility",
       points: 5,
-      effect: "Treat any wall <1\" thick as Accessible Terrain (may move through at cost of 1\" Move)."
+      effect: "Treat any wall <1\" thick as Accessible Terrain (may move through at cost of 1\" Move).",
+      oncePerTeam: true,
+      oldNames: ["Breaching Ram (+)"]
     },
     {
       id: "digitalWeapons",
-      name: "Digital Weapons (+)",
+      name: "Digital Weapons",
       category: "Offensive",
       points: 5,
       effect: "At the start of this Fighter’s Close Combat activation, deal 2 MW to any enemy Fighters Locked in Combat with this Fighter.",
       wr: {
-        name: "Clawed Gloves (+)"
-      }
+        name: "Clawed Gloves"
+      },
+      oncePerTeam: true,
+      oldNames: ["Digital Weapons (+)","Clawed Gloves (+)"]
     },
     {
       id: "stormShield",
-      name: "Storm Shield (+)",
+      name: "Storm Shield",
       category: "Defensive",
       points: 12,
       effect: "User gains a 7+ Aegis save and 4 Defense dice in CC when using this shield. May only have Pistol and/or CC weapons as ranged options.",
       wr: {
-        name: "Magical Shield (+)"
-      }
+        name: "Magical Shield"
+      },
+      oncePerTeam: true,
+      oldNames: ["Storm Shield (+)","Magical Shield (+)"]
     },
     {
       id: "commsJammer",
-      name: "Comms Jammer (+)",
+      name: "Comms Jammer",
       category: "Utility",
       points: 5,
       effect: "1 AP: Select a visible enemy Fighter; that Fighter must be activated last by your opponent this turn.",
       wr: {
-        name: "Artifact of Disruption (+)"
-      }
+        name: "Artifact of Disruption"
+      },
+      oncePerTeam: true,
+      oldNames: ["Comms Jammer (+)","Artifact of Disruption (+)"]
     },
     {
       id: "grapplingHookGun",
-      name: "Grappling Hook Gun (+)",
+      name: "Grappling Hook Gun",
       category: "Mobility",
       points: 5,
-      effect: "1 AP Move action: Place this Fighter within 1\" of a chosen visible point on terrain, not within 1\" of enemies. This Fighter may not have any Ranged Weapons, and no more than 2 AP and 10 HP."
+      effect: "1 AP Move action: Place this Fighter within 1\" of a chosen visible point on terrain, not within 1\" of enemies. This Fighter may not have any Ranged Weapons, and no more than 2 AP and 10 HP.",
+      oncePerTeam: true,
+      oldNames: ["Grappling Hook Gun (+)"]
     },
     {
       id: "macabreMemento",
-      name: "Macabre Memento (+)",
+      name: "Macabre Memento",
       category: "Defensive",
       points: 6,
-      effect: "While visible and within 3\" of enemy Fighters, those Fighters reduce the Attack characteristic of their Melee and Ranged weapons by 1."
+      effect: "While visible and within 3\" of enemy Fighters, those Fighters reduce the Attack characteristic of their Melee and Ranged weapons by 1.",
+      oncePerTeam: true,
+      oldNames: ["Macabre Memento (+)"]
     },
     {
       id: "commandUplink",
-      name: "Command Uplink (+)",
+      name: "Command Uplink",
       category: "Utility",
       points: 5,
       effect: "Gain 1 extra FP at the start of the battle.",
       wr: {
-        name: "Spotting Telescope (+)"
-      }
+        name: "Spotting Telescope"
+      },
+      oncePerTeam: true,
+      oldNames: ["Command Uplink (+)","Spotting Telescope (+)"]
     },
     {
       id: "blessedAmmunition",
-      name: "Blessed / Tainted Ammunition (+)",
+      name: "Blessed / Tainted Ammunition",
       category: "Offensive",
       points: 5,
-      effect: "Add +1 to both Damage values of this Fighter’s Ranged weapons. Cannot be used on Heavy Weapons."
+      effect: "Add +1 to both Damage values of this Fighter’s Ranged weapons. Cannot be used on Heavy Weapons.",
+      oncePerTeam: true,
+      oldNames: ["Blessed / Tainted Ammunition (+)"]
     },
     {
       id: "targetingDesignator",
-      name: "Targeting Designator (+)",
+      name: "Targeting Designator",
       category: "Offensive",
       points: 14,
       effect: "Gain an additional Ranged weapon: Cannon Strike – ATK 4, Hit 6+, DMG 3/5, Burst (2\"), Heavy (Dash), may be used while Hidden.",
       wr: {
-        name: "Cannons behind the Lines (+)"
-      }
+        name: "Cannons behind the Lines"
+      },
+      oncePerTeam: true,
+      oldNames: ["Targeting Designator (+)","Cannons behind the Lines (+)"]
     },
     {
       id: "laserSight",
@@ -2008,14 +2043,15 @@
     },
     {
       id: "hyperstaticField",
-      name: "Hyperstatic Field (+)",
+      name: "Hyperstatic Field",
       category: "Defensive",
       points: 6,
       effect: "Whenever an enemy Fighter ends any Reposition visible to and within 3\" of this Fighter, it suffers 1 MW.",
       wr: {
-        name: "Voltaic Suit (+)"
+        name: "Voltaic Suit"
       },
-      oldNames: ["Hyperstatic Field","Voltaic Suit"]
+      oldNames: ["Hyperstatic Field","Voltaic Suit","Hyperstatic Field (+)","Voltaic Suit (+)"],
+      oncePerTeam: true
     },
     {
       id: "grenaDier",

@@ -202,6 +202,9 @@ html.game-mortalis .error{color:var(--danger);font-weight:800}
 html.game-mortalis .ok{color:var(--ok);font-weight:900}
 html.game-mortalis .toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
 html.game-mortalis .toggle input{transform:scale(1.1)}
+/* "1 per team" tag */
+.once-tag{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.68rem;font-weight:700;line-height:1.4;white-space:nowrap;vertical-align:middle;background:rgba(255,159,28,.15);color:#ffb347;border:1px solid rgba(255,159,28,.55)}
+html.game-wr .once-tag{background:rgba(89,161,153,.15);color:#7cc5bc;border-color:rgba(89,161,153,.6)}
 </style>
   <style>/* ===== WRATH & RUIN skin ===== */
 html.game-wr{
@@ -1342,6 +1345,33 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
     return "Upgrades: " + on.join(", ");
   }
 
+  // Items only one Fighter in the team may take ("1 per team" / "1 per warband")
+  const ONCE_IDS = new Set(
+    [].concat(EQUIPMENT, FIGHTER_ABILITIES, LEADER_ABILITIES, CC_WEAPONS, RANGED_WEAPONS)
+      .filter(x => x && x.oncePerTeam).map(x => x.id)
+  );
+  const onceLabel = () => "1 per " + B28.T.teamLower;
+  function fighterItems (fx) {
+    return [].concat(fx.equipment || [], fx.abilities || [], fx.leaderAbilities || [], fx.ccWeapons || [], fx.rangedWeapons || []);
+  }
+  // id -> { name, fighters: [names] } for once-per-team items taken by more than one Fighter
+  function oncePerTeamClashes () {
+    const seen = new Map();
+    for (const entry of team) {
+      const fx = entry?.data?.fighter;
+      if (!fx) continue;
+      const ids = new Set();
+      for (const it of fighterItems(fx)) if (it && ONCE_IDS.has(it.id)) ids.add(it.id);
+      for (const id of ids) {
+        const item = fighterItems(fx).find(it => it && it.id === id);
+        if (!seen.has(id)) seen.set(id, { name: item?.name || id, fighters: [], entries: [] });
+        seen.get(id).fighters.push(fx.name || "Unnamed");
+        seen.get(id).entries.push(entry.id);
+      }
+    }
+    return [...seen.values()].filter(v => v.fighters.length > 1);
+  }
+
   function render() {
     const total = teamTotal();
     const count = team.length;
@@ -1373,6 +1403,12 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
     }
     const sfMax = Math.floor(count / 3);
     if (sfCount > sfMax) issues.push(`Sustained Fire: ${sfCount} taken, max ${sfMax} for ${count} Fighters (1 per 3).`);
+    const clashes = oncePerTeamClashes();
+    const clashEntries = new Set();
+    for (const c of clashes) {
+      issues.push(`⚠ ${c.name} is ${onceLabel()}, but ${c.fighters.length} Fighters have it (${c.fighters.join(", ")}).`);
+      c.entries.forEach(id => clashEntries.add(id));
+    }
     if (issues.length) {
       limitNotice.innerHTML += issues.map(m => `<br><span class="error">${escapeHtml(m)}</span>`).join("");
     }
@@ -1416,7 +1452,7 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
     const simpleItem = (it) => `
       <div class="row">
         <div class="l">
-          <b>${escapeHtml(it?.name ?? "Unnamed")}</b>
+          <b>${escapeHtml(it?.name ?? "Unnamed")}</b>${ONCE_IDS.has(it?.id) ? ` <span class="once-tag">${onceLabel()}</span>` : ""}
           ${it?.effect ? `<div class="small">${it.effect}</div>` : ""}
           ${typeof it?.cv === "number" ? `<div class="small muted">CV: ${escapeHtml(it.cv)}</div>` : ""}
         </div>
@@ -1459,6 +1495,7 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
             <div class="left">
               <div class="name">${escapeHtml(f.name)} <span class="muted" style="font-weight:700"></span></div>
               <div class="meta">Source: ${escapeHtml(entry.sourceFileName || "—")}</div>
+              ${clashEntries.has(entry.id) ? `<div class="meta"><span class="error">⚠ Shared ${onceLabel()} item</span></div>` : ""}
             </div>
             <div class="right">
               <div class="actionsRow">
