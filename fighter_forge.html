@@ -6144,30 +6144,6 @@
       html.game-wr .card h2 {
         padding-left: 6px;
       }
-      /* HP track (triangles) - overrides the old round pips */
-      html.game-mortalis .hp-pips,
-      html.game-wr .hp-pips {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 3px;
-      }
-      html.game-mortalis .hp-track,
-      html.game-wr .hp-track {
-        display: block;
-        overflow: visible;
-      }
-      html.game-mortalis .hp-track .hp-pip,
-      html.game-wr .hp-track .hp-pip {
-        width: auto;
-        height: auto;
-        border: 0;
-        border-radius: 0;
-        fill: #fff;
-        stroke: #111;
-        stroke-width: 2;
-        stroke-linejoin: round;
-      }
     </style>
 
     <script>
@@ -6208,37 +6184,14 @@
           var href = window.location && window.location.href ? window.location.href : "";
           return href.replace(/[#?].*$/, "");
         }
-        // HP track: interlocking triangles, alternating up and down (like the datacards).
-        // One row of up to 30 HP (more wraps onto a second row); past 20 HP the
-        // triangles shrink so the row keeps the same width and the layout doesn't move.
         function buildHpPips(hp) {
           var n = Math.max(0, Math.min(99, parseInt(hp || 0, 10) || 0));
           var wrap = document.createElement("span");
           wrap.className = "hp-pips";
-          var NS = "http://www.w3.org/2000/svg";
-          var PER_ROW = 30, MAX_W = 254, SW = 2;
-          for (var start = 0; start < n; start += PER_ROW) {
-            var count = Math.min(PER_ROW, n - start);
-            var STEP = Math.min(12, (MAX_W - SW) / (count + 1)), W = STEP * 2, H = (STEP * 20) / 12;
-            var svg = document.createElementNS(NS, "svg");
-            var vw = Math.round(((count + 1) * STEP + SW) * 100) / 100,
-              vh = Math.round((H + SW) * 100) / 100;
-            svg.setAttribute("width", vw);
-            svg.setAttribute("height", vh);
-            svg.setAttribute("viewBox", "0 0 " + vw + " " + vh);
-            svg.setAttribute("class", "hp-track");
-            for (var i = 0; i < count; i++) {
-              var x = i * STEP + SW / 2, y0 = SW / 2, y1 = H + SW / 2;
-              var up = (start + i) % 2 === 0;
-              var pts = up
-                ? [x, y1, x + STEP, y0, x + W, y1]
-                : [x, y0, x + W, y0, x + STEP, y1];
-              var poly = document.createElementNS(NS, "polygon");
-              poly.setAttribute("points", pts.join(" "));
-              poly.setAttribute("class", "hp-pip");
-              svg.appendChild(poly);
-            }
-            wrap.appendChild(svg);
+          for (var i = 0; i < n; i++) {
+            var d = document.createElement("span");
+            d.className = "hp-pip";
+            wrap.appendChild(d);
           }
           return wrap;
         }
