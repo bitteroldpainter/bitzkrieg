@@ -6253,7 +6253,8 @@
 
             // base URLs for assets
             var baseHref = getBaseHref();
-            var texUrl = new URL("./" + B28.asset("texture"), baseHref).href;
+            var texUrl = B28.asset("texture") ? new URL("./" + B28.asset("texture"), baseHref).href : "";
+            if (!texUrl) texWrap.style.display = "none"; // no card frame for this game yet
 
             // card
             var card = document.createElement("div");
@@ -6329,6 +6330,7 @@
                   : 0;
             var hpLabel = document.createElement("span");
             hpLabel.textContent = ":";
+            hpLabel.style.visibility = "hidden"; // keeps the row height, shows nothing
             hpBox.appendChild(hpLabel);
             hpBox.appendChild(buildHpPips(hp));
 

@@ -132,11 +132,11 @@
         featTitle: "Wrath & Ruin – Feat Sheet Builder"
       },
       assets: {
-        texture: "img/wr/darkrealmstextureparchment.jpg?v=5",
+        texture: "", // Forsaken frame coming; was img/wr/darkrealmstextureparchment.jpg?v=5
         iconCC: "img/wr/sword.svg",
         iconRanged: "img/wr/bow.svg",
-        logo: "img/wr/wrath_ruin_logo.png",
-        featBg: "img/wr/feat-card-bg.jpg"
+        logo: "img/wr/forsaken_logo.png",
+        featBg: "" // Forsaken frame coming; was img/wr/feat-card-bg.jpg
       },
       storagePrefix: "wr",
       filePrefix: "wrath_ruin_",

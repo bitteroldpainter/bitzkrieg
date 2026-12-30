@@ -3,7 +3,7 @@
    and keeps a copy. Offline (or very slow signal): uses the last saved copy.
    You never need to edit this file when updating the apps. Bump VERSION only if you
    add/rename files in the PRECACHE list below. */
-var VERSION = "b28-v3";
+var VERSION = "b28-v4";
 var CACHE = "b28-app-" + VERSION;
 var FONT_CACHE = "b28-fonts";
 
@@ -35,7 +35,7 @@ var PRECACHE = [
   "img/wr/sword.svg",
   "img/wr/feat-card-bg.jpg",
   "img/wr/darkrealmstextureparchment.jpg",
-  "img/wr/wrath_ruin_logo.png"
+  "img/wr/forsaken_logo.png"
 ];
 
 var SCOPE = new URL("./", self.location.href);

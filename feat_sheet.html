@@ -984,7 +984,7 @@ html.game-wr .b28-game-btn.active{background:#57151c;color:#f4e5d7;border-color:
     </div>
 
     <div class="cardWrap" role="document" aria-label="Feat sheet card">
-      <img class="cardBgImg" src="" alt=""><script>document.querySelectorAll(".cardBgImg").forEach(function (i) { i.src = B28.asset("featBg"); });</script>
+      <img class="cardBgImg" src="" alt=""><script>document.querySelectorAll(".cardBgImg").forEach(function (i) { if (B28.asset("featBg")) i.src = B28.asset("featBg"); else i.style.display = "none"; });</script>
       <div class="cardContent">
         <div class="cardTitleSpacer" aria-hidden="true"></div>
         <div class="cardWarbandTitle" id="cardWarbandTitle"></div>
