@@ -1368,9 +1368,9 @@
       name: "Instinctive",
       category: "Mobility",
       points: 0,
-      effect: "The Fighter can perform a free Dash action during its activation (no AP cost). This fighter cannot control objectives, and cannot perform Interact actions. No more than 1/3 your Team can be Instinctive.",
+      effect: "The Fighter can perform a free Dash action during its activation (no AP cost). This fighter cannot control objectives, and cannot perform Interact actions, regardless of any other rules. No more than 1/3 of your Team can be Instinctive.",
       wr: {
-        effect: "The Fighter can perform a free Dash action during its activation (no AP cost). This fighter cannot control objectives, and cannot perform Interact actions. No more than 1/3 your Warband can be Instinctive."
+        effect: "The Fighter can perform a free Dash action during its activation (no AP cost). This fighter cannot control objectives, and cannot perform Interact actions, regardless of any other rules. No more than 1/3 of your Warband can be Instinctive."
       }
     },
     {
