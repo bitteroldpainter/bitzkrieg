@@ -2238,7 +2238,7 @@
           name: "No hiding from me...",
           plus: false,
           fp: 1,
-          text: "<span class=\"orange\">Enemy Fighters within 8”</span> of your Fighters <span class=\"orange\">does not get -2 to Hit</span> for being in <span class=\"orange\">Cover of Light Terrain.</span>"
+          text: "<span class=\"orange\">Enemy Fighters within 8”</span> of your Fighters <span class=\"orange\">do not gain Weaken (1)</span> for being in <span class=\"orange\">Cover of Light Terrain.</span>"
         },
         {
           name: "Incredible Aim *",
