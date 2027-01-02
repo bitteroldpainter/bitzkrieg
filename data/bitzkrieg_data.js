@@ -2392,7 +2392,7 @@
           name: "Terrifying",
           plus: false,
           fp: 1,
-          text: "Whenever an Enemy Fighter is <span class=\"orange\">within 1” of Friendly Fighters with HP of 14 or more</span>, any To Hit Rolls of that Enemy Fighter has a -1 modifier."
+          text: "Whenever an Enemy Fighter is <span class=\"orange\">within 1” of Friendly Fighters with HP of 14 or more</span>, its attacks suffer <span class=\"orange\">Weaken (1).</span>"
         },
         {
           name: "Scrapcode Injection *",
